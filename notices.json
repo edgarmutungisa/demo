@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T17:38Z",
+ "generated_at": "2026-11-28T23:46Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -86,17 +86,8 @@
    "id": "maaif_s0",
    "name": "MAAIF (agriculture.go.ug), site search: foot and mouth",
    "url": "https://www.agriculture.go.ug/?s=foot+and+mouth&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 0,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2022-04-25",
-   "older_than_latest": 10
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "maaif_s1",
@@ -181,36 +172,44 @@
    "id": "moh",
    "name": "Ministry of Health (health.go.ug)",
    "url": "https://health.go.ug/feed/",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   "ok": true,
+   "items_read": 20,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 20,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-11-22"
   },
   {
    "id": "moh_s0",
    "name": "Ministry of Health (health.go.ug), site search: anthrax",
    "url": "https://health.go.ug/?s=anthrax&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
   },
   {
    "id": "moh_s1",
    "name": "Ministry of Health (health.go.ug), site search: rabies",
    "url": "https://health.go.ug/?s=rabies&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
   },
   {
    "id": "moh_s2",
    "name": "Ministry of Health (health.go.ug), site search: rift valley fever",
    "url": "https://health.go.ug/?s=rift+valley+fever&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
   },
   {
    "id": "moh_s3",
    "name": "Ministry of Health (health.go.ug), site search: zoonotic",
    "url": "https://health.go.ug/?s=zoonotic&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
   },
   {
    "id": "dda",
@@ -285,22 +284,47 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": false,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 10,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-11-17"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
-   "ok": false,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+   "ok": true,
+   "items_read": 10,
+   "kept": 3,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 6,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-08-17"
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
-   "ok": false,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+   "ok": true,
+   "items_read": 10,
+   "kept": 2,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 4,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2025-08-19",
+   "older_than_latest": 4
   },
   {
    "id": "uwa",
@@ -366,13 +390,13 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 22,
+   "items_read": 23,
    "kept": 4,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 9,
    "not_animal_health": 9,
-   "duplicate": 0,
+   "duplicate": 1,
    "untrusted_names": [
     "News24",
     "The Tanzania Times",
@@ -390,20 +414,31 @@
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 16,
+   "items_read": 36,
    "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 5,
-   "not_animal_health": 6,
+   "untrusted_publisher": 23,
+   "not_animal_health": 8,
    "duplicate": 1,
    "untrusted_names": [
+    "Al Jazeera",
+    "Eye Radio",
     "Bioengineer.org",
+    "Ветеринария и жизнь",
+    "CTV News",
+    "The Standard Media Group",
+    "Nature",
+    "The Eastleigh Voice",
     "Food and Agriculture Organization",
-    "Health Policy Watch",
-    "Anadolu Ajansı"
+    "Business Daily",
+    "ethiopiatoday.net",
+    "Facebook",
+    "Addis Standard",
+    "Mirage News",
+    "Health Policy Watch"
    ],
-   "newest_seen": "2026-11-25"
+   "newest_seen": "2026-11-28"
   },
   {
    "id": "gnews_control",
