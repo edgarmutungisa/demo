@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T22:34Z",
+ "generated_at": "2026-12-05T07:58Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -225,21 +225,21 @@
    "name": "Dairy Development Authority (dda.go.ug)",
    "url": "https://www.dda.go.ug/feed/",
    "ok": false,
-   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "dda_s0",
    "name": "Dairy Development Authority (dda.go.ug), site search: milk",
    "url": "https://www.dda.go.ug/?s=milk&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "dda_s1",
    "name": "Dairy Development Authority (dda.go.ug), site search: dairy",
    "url": "https://www.dda.go.ug/?s=dairy&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "nagrc",
@@ -399,11 +399,11 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 22,
+   "items_read": 23,
    "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 8,
+   "untrusted_publisher": 9,
    "not_animal_health": 9,
    "duplicate": 1,
    "untrusted_names": [
@@ -429,6 +429,7 @@
    "not_animal_health": 9,
    "duplicate": 1,
    "untrusted_names": [
+    "TRT Afrika",
     "Eye Radio",
     "Al Jazeera",
     "Ветеринария и жизнь",
@@ -442,22 +443,21 @@
     "Mirage News",
     "Health Policy Watch",
     "All about feed",
-    "CTV News",
     "3tres3.com"
    ],
-   "newest_seen": "2026-12-02"
+   "newest_seen": "2026-12-04"
   },
   {
    "id": "gnews_control",
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 71,
+   "items_read": 69,
    "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 25,
-   "not_animal_health": 40,
+   "untrusted_publisher": 28,
+   "not_animal_health": 35,
    "duplicate": 5,
    "untrusted_names": [
     "Kilimo News",
@@ -473,8 +473,8 @@
     "GOV.UK blogs",
     "The Star, Kenya",
     "Voice of Nigeria",
-    "SMH.com.au",
-    "Mwanzo TV"
+    "The Times of India",
+    "Food Business Middle East & Africa"
    ],
    "newest_seen": "2026-12-01"
   },
@@ -615,9 +615,9 @@
    ]
   },
   {
-   "id": "1832a1cfe876",
+   "id": "c29e384f77f2",
    "title": "Nakasongola bans livestock movement as FMD kills 55 cows",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMFhmb0NiazUwUFZHbVdaS2NhYl81b2RVZy1pUmVqMUJJYXk4MExnSFRDUWZkWU9mQTRwd2FuSVNyVHlNa0NBVUxpUW16enJ6VTBWRjRRV0xlcUhqci1XLVN0Y0F0QU9razNJdmkyT1o2MDR5SHZuZ1JGVVZsLVJiUWs4Rkx4UnlNQmp2cHVGaW8yUmc5a190Q3IxbE1mSEktbC00R0tDMWE0WU9ucDVEMQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQamEydzI1eFNZdmM5Tjh0blZBd2ZlSk80cmRHTTE4NGNpOGV0ZVZlN2JYLTk0UEdLZ0NZWGF5Y0x3NW5wamN3c1lXRXZuZnlMZ3FDS2g4b29uY2RYNkgxSkxpX1luWWFBM3BjWWpYU1J5LWVxdWV5eXhMOGVxNmhULXkxdEdDMmRUX1g3MUU1X1E4a096VGFmQlBLWE5LWXdnckZ1VjY2aWkycWgycENvMDlR?oc=5",
    "published": "2026-09-16T07:00Z",
    "source": "Google News: FMD in Uganda",
    "source_kind": "news",
