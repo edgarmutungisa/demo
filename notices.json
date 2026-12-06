@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T07:58Z",
+ "generated_at": "2026-12-06T07:44Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -293,16 +293,8 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 10,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-03"
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "id": "naro_s0",
@@ -392,7 +384,7 @@
    "not_animal_health": 37,
    "duplicate": 1,
    "untrusted_names": [],
-   "newest_seen": "2026-12-02"
+   "newest_seen": "2026-12-04"
   },
   {
    "id": "gnews_fmd",
@@ -408,9 +400,10 @@
    "duplicate": 1,
    "untrusted_names": [
     "Kilimo News",
+    "News24",
     "The Tanzania Times",
-    "The Namibian",
     "ReliefWeb",
+    "The Namibian",
     "Mwanzo TV",
     "3tres3.com"
    ],
@@ -431,6 +424,7 @@
    "untrusted_names": [
     "TRT Afrika",
     "Eye Radio",
+    "Bioengineer.org",
     "Al Jazeera",
     "Ветеринария и жизнь",
     "Nature",
@@ -438,12 +432,11 @@
     "Food and Agriculture Organization",
     "Business Daily",
     "ethiopiatoday.net",
-    "Addis Standard",
     "Facebook",
+    "Addis Standard",
     "Mirage News",
     "Health Policy Watch",
-    "All about feed",
-    "3tres3.com"
+    "All about feed"
    ],
    "newest_seen": "2026-12-04"
   },
@@ -452,17 +445,19 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 69,
+   "items_read": 66,
    "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 28,
-   "not_animal_health": 35,
+   "untrusted_publisher": 34,
+   "not_animal_health": 26,
    "duplicate": 5,
    "untrusted_names": [
     "Kilimo News",
+    "Vocal",
     "Think Global Health",
     "UG Diplomat",
+    "Dairy Business Middle East & Africa",
     "World Vision",
     "Nature World News",
     "Business Daily",
@@ -470,11 +465,9 @@
     "AP News",
     "Red Pepper",
     "TVC News",
-    "GOV.UK blogs",
-    "The Star, Kenya",
-    "Voice of Nigeria",
-    "The Times of India",
-    "Food Business Middle East & Africa"
+    "Borneo Bulletin",
+    "Daily Mail",
+    "GOV.UK blogs"
    ],
    "newest_seen": "2026-12-01"
   },
@@ -628,9 +621,9 @@
    ]
   },
   {
-   "id": "78091f219fcb",
+   "id": "3f17641697b0",
    "title": "Cattle scarcity, movement ban stall restocking in Apac",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaWR6UWpwclJrTC1GVHkyUEN5eWFWZWt2R3BDa3c3cmVNWWpLVHJIVnNlNXBuQzlrVDBzSUs4RTM4RUNxYzlaY2tWTTQxS3pQSHNLX2F0UEtvWmNqT2lqd2JKZjJTWlVTUENneWFzc0RhdUV5RkVKZW04NExvWnFScFBMSTFVMlBoWUxJM09UbmlCWENDYmlpUmJyS01zQ2ZNMEdRS212cW1QVXVx?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ3k0SkxmV2NVSjFXWmdoMUNCdmxjWVRUNldKejdrU0JHU1hhelA0aElXM242SEhmaHNGQ0FkcXNRbTROZXlYenB5TUEwVWlIWDNSczh5dUQ2ZTJ3SUhOdHFDallLdTVGNlk4ZWs4VmZyTGRUd2ZGbjlaQk9oV0NkaFVLMVR1MXdPa2YyV0FZcFA5VGV5LXZlWmZfUkZORmJBbTVmTzhkaVBKT01IUFE?oc=5",
    "published": "2026-09-16T07:00Z",
    "source": "Google News: livestock quarantines and vaccination in Uganda",
    "source_kind": "news",
