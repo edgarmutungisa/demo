@@ -1846,6 +1846,8 @@ async function dryFeedAnswer(pt){
 }
 
 async function smartMain(t, N){
+  if (/^\s*milk\s+\d/i.test(t) || (S.ctx&&S.ctx.last==="morning" && /^\s*\d+(\.\d+)?\s*(l|litres?|liters?)?\b/i.test(t))){ const c=parseCheckin(t); if (c){ S.checkins=(S.checkins||[]).concat([{...c, at:new Date()}]); remember("checkin");
+      return botSay([`Thank you. Recorded *${c.litres} litres per cow a day*${c.followed===null?"":`, advice followed: ${c.followed?"yes":"no"}`}. Week by week, these answers show whether better grazing raises milk.`]); } }
   { const m=(S.paddocks||[]).length && fnHasSpecies(t) && /\b(has|have|is|planted|with|grows?)\b/i.test(t) ? findPaddock(t) : null;
     if (m){ m.grass=fnSpeciesKey(t); return botSay([`Noted: *${m.name}* has ${FN_SPECIES[m.grass].name}. Ask _how much milk will each paddock give?_`]); } }
   if (!parseCoords(t) && /\b(my farm is (in|at|near)|our farm is (in|at|near)|farm is located|i (live|stay|am) (in|at|near)|i'?m (in|at|near)|my village is|i moved to)\b/i.test(t)) return locateByPlace(t);   /* raw text: spelling correction must not touch place names */
@@ -1939,6 +1941,7 @@ async function smartMain(t, N){
   if (has(N,"disease risk","risk next","next weeks","coming weeks","risk outlook")) return answerRiskOutlook(N);
   if (!has(N,"usually","normally","history","historical","20 years") && has(N,"when will the rains start","when will the rain start","rains start","rain start","start raining","when will it rain","should i plant","plant now","when to plant","rains come","rain come")) return answerOnsetOutlook(N);
   if (has(N,"outlook","coming season","next season","coming months","next 3 months","next three months","be dry","be a dry","be wet","drought","el nino","season forecast","predict","prediction","what is likely","what will happen")) return answerOutlook(N);
+  if (has(N,"morning message","morning messages","morning sms","every morning","daily message","daily update","daily updates","daily sms","each morning","6am","6 am")) return answerMorning(N);
   if (has(N,"weather alerts","alerts","alert me","warn me","notify me")) return answerAlerts(N);
   if (has(N,"going to rain","gonna rain","will it rain","is it raining","rain soon","rain later","rain this week") && !has(N,"season","seasonal","coming months","outlook","start","starting","january","february","march","april","may","june","july","august","september","october","november","december","next month","months")) return answerForecast(N);
   if (has(N,"weather today","weather this week","weather tomorrow","rain today","rain tomorrow","this week","next week","tomorrow","10 day","ten day","hourly","what time will it rain","what time","cloudy","sunny","will it rain today","rain later","later today","this afternoon","this evening","tonight","forecast") && !has(N,"season","seasonal","coming months","outlook","start")) return answerForecast(N);
@@ -2156,6 +2159,36 @@ async function answerForecast(N){
   const tm = fc.days[1]; const extra = wantTomorrow && tm ? [`*Tomorrow: ${tm.sky}, ${tm.temp_min_c}-${tm.temp_max_c} °C, ${tm.rain_chance_pct}% chance of rain*${(tm.rain_mm||0)>=1?` (about ${tm.rain_mm} mm)`:""}.`] : [];
   S.lastAnswer=smsFit(fc.headline.join(" "));
   return botSay([...extra, `*${fc.headline[0]}* ${fc.headline.slice(1).join(" ")}`, `_${fc.source}. Phone weather apps blend similar models, so they usually agree; the main DST app uses Apple's own forecast when WeatherKit is set up.${approxLine()}_`]); }
+/* ---------- the 6 a.m. message and the weekly check-in (port of domain/services/messaging/daily.py) ---------- */
+const MORNING_MAX=306, CHECKIN_TEXT="DST Uganda weekly check-in: how many litres does one cow give a day now, and did you follow the grazing advice? Reply e.g. MILK 3 YES (or MILK 3 NO). Reply STOP to stop SMS.";
+function composeMorning(label, hours, forecast, water, notices){
+  const parts=[`DST Uganda 6am${label?", "+label:""}:`];
+  if (hours){ const g=(hours.graze||[]).map(w=>w.replaceAll(":00","")).join(" & ")||"with care", sh=(hours.rest_in_shade||[]).map(w=>w.replaceAll(":00","")).join(", ");
+    parts.push(`Graze ${g}.`+(sh?` Shade+water ${sh}.`:"")); }
+  if (forecast){ const today=(forecast.days||[])[0], nxt=(forecast.hours||[]).slice(0,18).find(h=>(h.rain_chance_pct||0)>=50);
+    if (nxt) parts.push(`Rain likely from ${nxt.time.slice(11,16)} (${nxt.rain_chance_pct}%).`); else if (today) parts.push(`Rain chance today ${today.rain_chance_pct}%.`); }
+  if (water && water.choice){ const c=water.choice; parts.push(`Water: ${c.name?c.name+" "+c.kind:c.kind} ${c.distance_km.toFixed(1)} km.`); }
+  if (notices && notices.length) parts.push(`ALERT: ${notices[0].slice(0,90)}.`);
+  parts.push("STOP to stop.");
+  let text=parts.join(" "); if (text.length>MORNING_MAX) text=parts.filter(x=>!x.startsWith("Water:")).join(" ");
+  return text.slice(0,MORNING_MAX); }
+function parseCheckin(text){ const t=String(text||"").toLowerCase().replace(/,/g,"."); const m=t.match(/(\d+(?:\.\d+)?)/); if (!m) return null; const litres=+m[1]; if (!(litres>=0 && litres<=40)) return null;
+  const w=new Set(t.match(/[a-z]+/g)||[]); const yes=["yes","y","yego","ego","ee","eee","ndiyo","nyego"].some(x=>w.has(x)), no=["no","n","nedda","ngaaha","hapana","si"].some(x=>w.has(x));
+  return {litres, followed: yes?true:no?false:null}; }
+async function morningFor(lat, lon, label, district){
+  const [h, fc, w, nj] = await Promise.all([within(hourlyFor(lat,lon),6000), within(shortForecastFor(lat,lon),6000), within(waterFor(lat,lon),6000), within(loadNotices(),4000)]);
+  const g = h ? grazingHours(h, gzToday()) : null;
+  const today=new Date(); const notices = district && nj && !nj.failed ? (nj.notices||[]).filter(n=>{ const age=(today-new Date(String(n.published).slice(0,10)+"T00:00:00Z"))/864e5; return age<=14 && (n.districts||[]).some(d=>d.toLowerCase()===district.toLowerCase()); }).map(n=>n.title) : [];
+  if (!g && !fc && !w) return null; return composeMorning(label, g, fc, w, notices); }
+async function answerMorning(N){
+  if (!S.farm) return needFarm();
+  if (/\b(stop|off|cancel|no more)\b/.test(N)){ S.morningOn=false; return botSay(["Morning messages stopped. You can turn them on again any time."]); }
+  const p=farmPoint(); const txt=await withThinking("Preparing your 6 a.m. message…", ()=>morningFor(p.lat,p.lon, S.farm.name.replace(/'s farm$/,"")==="Your farm"?"":S.farm.name, S.district));
+  S.morningOn=true; mark("lw_alerts"); remember("morning");
+  if (txt) setTimeout(()=>banner(txt, "SMS · DST Uganda · 6:00"), 1200);
+  return botSay([`✅ *Done: every day at 6 a.m. you'll get an SMS for ${farmNm()}* with the grazing hours, the rain, the nearest water and any outbreak warning for ${S.district||"your district"}.`,
+    txt ? `This is today's, as it would arrive:\n_${txt}_` : "Today's could not be prepared here (no internet); it will come by SMS at 6 a.m.",
+    `On Mondays you'll also get one short question: _${CHECKIN_TEXT}_ Your answers show WWF whether the advice helps. Say _stop morning messages_ to stop.`]); }
 async function answerLive(N){
   if (!S.farm) return needFarm();
   addBubble("sys","⏳ Checking live weather at your farm…");
@@ -2462,13 +2495,15 @@ function checkHerd(){ if (["herd_d","herd_t","herd_p"].every(x=>S.done.has(x))) 
 function checkSafety(){ if (S.done.has("safety_nin") && S.done.has("safety_brazil")) mark("safety"); }
 
 /* ---------- basic-phone SMS handler (mirrors domain/channels/sms.py) ---------- */
-const HELP_TEXT = "DST Uganda (WWF Uganda). Ask any farming question by SMS. Commands: JOIN code | POST code message | LEAVE code | GROUPS | MARKET | COMPARE bull | STOP | HELP";
+const HELP_TEXT = "DST Uganda (WWF Uganda). Ask any farming question by SMS. Commands: MORNING village (daily 6am SMS) | MILK 3 YES (weekly check-in) | JOIN code | POST code message | LEAVE code | GROUPS | MARKET | COMPARE bull | STOP | HELP";
 function smsCommand(text){
   const s=text.trim(); if(!s) return HELP_TEXT;
   const [w0,...restA]=s.split(/\s+/); const k=w0.toUpperCase().replace(/[.!,]/g,""); const rest=restA.join(" ");
   if (["STOP","UNSUBSCRIBE","QUIT"].includes(k)&&!rest){ S.neighbourOptOut=true; return "You will no longer receive DST Uganda SMS. Reply START to receive them again."; }
   if (k==="START"&&!rest){ S.neighbourOptOut=false; return "Welcome back! You will receive DST Uganda SMS again. Reply HELP for commands."; }
   if (k==="HELP"&&!rest) return HELP_TEXT;
+  if (k==="MORNING") return /^(stop|off|no)$/i.test(rest) ? (S.morningSms=false, "Morning messages stopped.") : "__MORNING__:"+rest;
+  if (k==="MILK"&&rest){ const c=parseCheckin(rest); return c ? `Thank you. Recorded ${c.litres} litres per cow a day${c.followed===null?"":`, advice followed: ${c.followed?"yes":"no"}`}.` : "Please send MILK, the litres one cow gives a day, and YES or NO for the grazing advice, e.g. MILK 3 YES."; }
   if (k==="JOIN"&&rest&&rest.split(/\s+/).length===1){
     const c=rest.toUpperCase(); const g=S.groups.find(x=>x.code===c);
     if(!g) return "No group found with that code. Check the code and try again.";
@@ -2525,6 +2560,12 @@ function smsAssistant(text){
 /* SMS answers that need the basic-phone farmer's own farm records (fetched for their coordinates) */
 async function smsResolve(reply){
   if (typeof reply!=="string" || !reply.startsWith("__")) return reply;
+  if (reply.startsWith("__MORNING__:")){ const place=reply.slice(12).trim(); let pt=S.okLoc, label="";
+    if (place){ const c=parseCoords(place); if (c) pt={lat:c.lat, lon:c.lon}; else { const r=await placeSearch(place); if (!r) return `"${place.slice(0,40)}" was not found in Uganda. Send MORNING with your village and district, e.g. MORNING Kabingo, Isingiro.`; pt={lat:r.latitude, lon:r.longitude}; label=r.label.split(",")[0]; } }
+    if (!pt) return "Send MORNING and your village and district, e.g. MORNING Kabingo, Isingiro. Every day at 6am you get grazing hours, rain and water for your farm.";
+    S.morningSms=true; const town=psDistrictTown(place)||psDistrictTown(label); const txt=await morningFor(pt.lat, pt.lon, label, town?town[0]:(S.okLoc&&S.okLoc.district)||"");
+    if (txt) setTimeout(()=>lcdAdd(txt), 1500);
+    return `Done: every day at 6am you get grazing hours, rain and the nearest water${label?" for "+label:""}. Reply MORNING STOP to stop.`; }
   if (!S.okLoc) return "Send your farm's coordinates (e.g. -0.84331 30.80194) or your village and district (e.g. Kabingo, Isingiro). Then I answer for your farm.";
   const pt={lat:S.okLoc.lat, lon:S.okLoc.lon};
   if (reply==="__GRAZE__"){ const h=await hourlyFor(pt.lat,pt.lon), g=h&&grazingHours(h,gzToday()); return g ? smsFit(`Today: graze ${g.graze.join(", ")||"with care"}.${g.rest_in_shade.length?` Shade and water ${g.rest_in_shade.join(", ")} (heat index ${g.max_thi}).`:""}${g.avoid_rain_or_storm.length?` Storm/heavy rain ${g.avoid_rain_or_storm.join(", ")}: bring cattle in.`:""}`) : "I could not reach today's hourly forecast for your farm. Try again later."; }
@@ -2543,7 +2584,7 @@ async function smsResolve(reply){
   return smsFit(`Your farm, ${om.label}: ${om.headline}, about ${om.forecast_median_mm}mm vs normal ${om.normal_mm}mm.${!want&&s3?` ${s3.label}: ${b3.headline}.`:""}${on.most_likely?` Rains most likely start ~${fmtD(on.most_likely)}.`:""}`); }
 async function neighbourSends(text){
   lcdAdd(text,true); await sleep(reduced?50:700);
-  let reply = smsCommand(text);
+  let reply = smsCommand(text); if (typeof reply==="string" && reply.startsWith("__MORNING__")) reply = await smsResolve(reply);
   if (reply===null && !blocked(text) && aiState==="on") reply = await smsAI(text);
   if (reply===null && !S.okLoc){
     let c=parseCoords(text), approx=null;
