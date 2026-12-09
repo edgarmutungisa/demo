@@ -1689,6 +1689,26 @@ function cowFromText(N){ const w=(N.match(/(\d{3})\s*kg/)||[])[1]; const breed=/
   const weight = w ? +w : (S.ctx&&S.ctx.herd&&S.ctx.herd.w) || (breed==="local"?300:breed==="cross"?400:500); S.ctx={...(S.ctx||{}), breed}; return {weight_kg:weight, breed, lactating:true}; }
 const BREED_WORD={local:"local Ankole/zebu cow", cross:"crossbred cow", exotic:"exotic dairy cow"};
 function milkTable(title, rows){ tableBubble(title, ["Area","Grass","Stage","Protein %","Energy MJ/kg","Milk L/day","Methane g/L"], rows.map(r=>[r.name, r.species.split(" (")[0], r.stage, r.cp_pct.toFixed(1), r.me_mj_per_kg.toFixed(1), r.milk_l_per_day.toFixed(1), r.methane_g_per_litre??"–"]), "model estimate"); }
+/* How the farm's grass is now, from satellite greenness (real Sentinel-2 tiles for Kasese and Isingiro; SAMPLE elsewhere) */
+const grassWord = v => v>=0.65?"lush and green":v>=0.5?"green and growing":v>=0.35?"thin":"dry";
+async function answerGrassNow(N){
+  if (!S.farm) return needFarm(); const p=farmPoint(); remember("grassnow"); mark("graze");
+  const g=await withThinking("Reading this month's satellite images of your farm…", ()=>realPastureCells(p.lat,p.lon,3));
+  let cells=null, real=false, idx=null;
+  if (g.status==="ok"){ cells=g.cells.map(c=>({...c, distance_km:+mkKm(p.lat,p.lon,c.lat,c.lon).toFixed(2)})); real=true; idx=g.idx; }
+  else cells=samplePastureCells(p.lat,p.lon).map(c=>({...c, distance_km:+mkKm(p.lat,p.lon,c.lat,c.lon).toFixed(2)}));
+  const near=cells.filter(c=>c.distance_km<=Math.max(0.6,(S.farm.radius||100)/1000+0.4)), around=cells.filter(c=>c.distance_km<=3);
+  if (!around.length) return botSay([`The latest satellite images show no clear grassland within 3 km of your farm (often cloud, or cropland and trees). Ask again in a few days.`]);
+  const farmV = near.length ? mean(near.map(c=>c.ndvi)) : null, areaV=mean(around.map(c=>c.ndvi));
+  const v = farmV ?? areaV, share = Math.round(100*around.filter(c=>c.ndvi<=v).length/around.length);
+  const best=[...around].sort((a,b)=>b.ndvi-a.ndvi)[0];
+  const cow=cowFromText(N), dry=!lsWet(lsSeason(thisMonth(), lsZone(S.district))), a=fnAssess({name:"now", species:"natural", ndvi:v}, cow, dry);
+  S.lastAnswer=smsFit(`Your grass is ${grassWord(v)} (greenness ${v.toFixed(2)}), greener than ${share}% of grazing land within 3 km. Greenest: ${best.distance_km} km ${compass(p.lat,p.lon,best.lat,best.lon)}.`);
+  const src = real ? `_Satellite: ${idx.source}. Images ${fmtD(idx.window[0])}–${fmtD(idx.window[1])}, latest ${fmtD(idx.latest_image)}; cells about 280 m._` : "_Greenness here is SAMPLE (the real satellite layer covers Kasese and Isingiro, or could not be reached)._";
+  return botSay([{canvas:farmMap({points:[...near.slice(0,8), best].filter((x,i,arr)=>arr.indexOf(x)===i).map(c=>({lat:c.lat, lon:c.lon, label:c.ndvi.toFixed(2), best:c===best}))}),
+      caption:`*Your grass is ${grassWord(v)}* (greenness ${v.toFixed(2)} on a 0-1 scale)${farmV==null?" in the area around your farm":""}. It is greener than *${share}%* of the grazing land within 3 km.`},
+    `For your cows that means about *${a.milk_l_per_day} L of milk a day* for a ${BREED_WORD[cow.breed]} (${a.cp_pct}% protein, ${a.me_mj_per_kg} MJ/kg, model estimate). ${best.ndvi>v+0.05?`The greenest grass nearby is ${best.distance_km} km ${compass(p.lat,p.lon,best.lat,best.lon)} (${best.ndvi.toFixed(2)}): agree with the owner before grazing there.`:"Your farm is among the greenest spots nearby: keep grazing it in rotation."}`,
+    src]); }
 async function answerMilkFromPasture(N){
   if (!S.farm) return needFarm(); const cow=cowFromText(N), wet=lsWet(lsSeason(thisMonth(), lsZone(S.district))), today=new Date(); remember("milkmodel"); mark("graze");
   if ((S.paddocks||[]).length){
@@ -1914,11 +1934,13 @@ async function smartMain(t, N){
   if (!has(N,"usually","normally","history","historical","20 years") && has(N,"when will the rains start","when will the rain start","rains start","rain start","start raining","when will it rain","should i plant","plant now","when to plant","rains come","rain come")) return answerOnsetOutlook(N);
   if (has(N,"outlook","coming season","next season","coming months","next 3 months","next three months","be dry","be a dry","be wet","drought","el nino","season forecast","predict","prediction","what is likely","what will happen")) return answerOutlook(N);
   if (has(N,"weather alerts","alerts","alert me","warn me","notify me")) return answerAlerts(N);
+  if (has(N,"going to rain","gonna rain","will it rain","is it raining","rain soon","rain later","rain this week") && !has(N,"season","seasonal","coming months","outlook","start","starting","january","february","march","april","may","june","july","august","september","october","november","december","next month","months")) return answerForecast(N);
   if (has(N,"weather today","weather this week","weather tomorrow","rain today","rain tomorrow","this week","next week","tomorrow","10 day","ten day","hourly","what time will it rain","what time","cloudy","sunny","will it rain today","rain later","later today","this afternoon","this evening","tonight","forecast") && !has(N,"season","seasonal","coming months","outlook","start")) return answerForecast(N);
   if (has(N,"weather now","weather today","weather this week","temperature now","temperature today","how hot is it","rain today","rain now","raining","did it rain","rain this week","rain last week","season started","season really started","has the season","rains started","false start","dry spell","since it rained","last rain")) return answerLive(N);
   if (has(N,"soil","soil type","texture")) return answerFarmData("soil", N);
   if (has(N,"land cover","land use","lulc","what is on my land","covered")) return answerFarmData("landcover", N);
-  if (has(N,"vigour","vigor","ndvi","greenness","greener","compared to normal","grass compared","pasture condition","how is my grass","grass this year")) return answerFarmData("pasture", N);
+  if (has(N,"vigour","vigor","ndvi","greenness","greener","pasture condition","how is my grass","how is the grass","grass this year","grass doing","show me the grass") && !has(N,"compared to normal","than normal","than usual","grass compared")) return answerGrassNow(N);
+  if (has(N,"compared to normal","than normal","than usual","grass compared")) return answerFarmData("pasture", N);
   if (has(N,"weather changing","weather changed","climate change","climate changing","changing here","changed here","seasons changed","seasons changing","is it changing","irregular","unpredictable","not like before","used to rain")) return answerFarmData("changes", N);
   if (has(N,"drier than normal","wetter than normal","than normal","than usual","normal rain","usually start","usually begin","last 20 years","20 years","history","historical","warming","hotter","hottest","climate")) return answerFarmData("climate", N);
 
@@ -1937,6 +1959,7 @@ async function smartMain(t, N){
   if (dIn && followUp && ctx.last==="compare") return answerMarket(N);
   if (ctx.last==="compare" && (mkCategory(N) || /\d/.test(N)) && N.split(" ").length<=8 && !has(N,"rain","disease","grass")){ const c=S.draft.cmp||{}; return answerCompare(N, mkCategory(N)||c.cat, /\d+\s*(bulls?|cows?|heifers?|goats?|sheep|calves|animals|head)/.test(N)?parseHead(N):c.head, parseRate(N)||S.ctx.rate); }
   if (mi!==null && ctx.last==="diseases" && N.split(" ").length<=5 && !has(N,"rain","weather","forecast","temperature","market","price","grass")) return answerIntent("diseases", N, t);
+  if (isYes(N) && ctx.alt && !ctx.offer){ const id=ctx.alt; S.ctx.alt=null; return answerIntent(id, N, t); }
   if (isYes(N) && ctx.offer){ const o=ctx.offer; remember(ctx.last); N = {capacity:"how many cows can it carry", rain:"rain outlook", dryfeed:"dry season feed"}[o] || N; }
   const otherTopic = has(N,"disease","diseases","sick","sickness","vaccine","vaccinate","market","markets","price","prices","grass","pasture","tick","ticks","acaricide","sell");
   if (mi!==null && !otherTopic && (ctx.last==="rain" || ctx.last==="outlook" || ctx.last==="onsetfc" || ctx.last==="dryfeed" || has(N,"rain","weather","forecast","season","wet","dry") || N.split(" ").length<=3)){
@@ -1963,6 +1986,7 @@ async function smartMain(t, N){
   /* scored intents */
   const intents = [
     {id:"compare", w:[["best price",6],["best profit",7],["most money",6],["compare",5],["where should i sell",7],["where to sell",5],["profit",5],["worth",2],["highest price",6]]},
+    {id:"grass_now", w:[["show me the grass",14],["show the grass",14],["show me grass",13],["show grass",12],["how is the grass",14],["how is my grass",14],["how's the grass",14],["how the grass",13],["grass doing",14],["grass is doing",14],["grass now",12],["grass today",12],["state of the grass",14],["grass condition",14],["condition of the grass",14],["pasture condition",14],["how is the pasture",14],["how is my pasture",14],["is my grass good",14],["is the grass good",14],["grass look",12],["see the grass",13],["see my grass",13],["show me my pasture",14],["show my pasture",13],["green is my",12],["how green",12],["grass",2],["pasture",2],["green",2],["grazing land",3]]},
     {id:"milk_model", w:[["how much milk",12],["milk will my cows",12],["milk will they",11],["milk yield",11],["litres of milk",10],["liters of milk",10],["milk per cow",11],["nutrients",11],["nutrient",10],["nutrition",10],["forage quality",12],["grass quality",12],["quality of my grass",12],["protein in",10],["energy in",9],["methane",12],["emissions",11],["greenhouse",11],["each paddock give",12],["paddock give",10]]},
     {id:"graze_time", w:[["graze when",12],["when graze",12],["when should i graze",12],["when to graze",12],["what time should i graze",12],["what time to graze",12],["time to graze",11],["graze today",9],["too hot",7],["heat stress",8],["hot for my cows",9],["hot for the cows",9],["what time",3],["graze tomorrow",10]]},
     {id:"day_plan", w:[["plan my day",12],["grazing plan",12],["plan for today",10],["today's plan",10],["plan the day",11],["daily plan",10],["plan for my herd",10]]},
@@ -1978,8 +2002,8 @@ async function smartMain(t, N){
     {id:"rain", w:[["rain",3],["forecast",2],["weather",2],["season",2],["wet",1],["when",1],["start",1],["dry spell",2],["will it",1]]},
     {id:"temp", w:[["temperature",3],["hot",2],["cold",2],["heat",2],["degrees",2]]},
     {id:"capacity", w:[["how many",2],["carry",3],["capacity",3],["stocking",3],["cows",1],["cattle",1],["animals",1],["herd",1],["enough grass",2],["too many",2],["keep",1]]},
-    {id:"biomass", w:[["biomass",3],["grass",1],["pasture",1],["worse",2],["better",2],["declining",2],["improving",2],["trend",2],["history",2],["over the years",2],["getting",1]]},
-    {id:"image", w:[["satellite",3],["image",2],["picture",2],["photo",2],["show the farm",3],["show my farm",3],["show farm",3],["see my farm",3],["show",1],["see",1],["view",1],["map",1]]},
+    {id:"biomass", w:[["biomass",3],["grass over the years",8],["grass over the year",8],["grass over years",8],["grass over year",8],["over the year",4],["past years",4],["last years",4],["worse",2],["better",2],["declining",2],["improving",2],["trend",2],["history",2],["over the years",2],["getting",1]]},
+    {id:"image", w:[["satellite",3],["image",2],["picture",2],["photo",2],["show the farm",3],["show my farm",3],["show farm",3],["see my farm",3],["my farm",3],["the farm",2],["where is my farm",5],["show",1],["see",1],["view",1],["map",1]]},
     {id:"report", w:[["report",3],["pdf",3],["document",2],["extension officer",1],["print",1]]},
     {id:"farmsize", w:[["how big",3],["size",2],["area",2],["acres",1],["hectares",1]]},
     {id:"terrain", w:[["elevation",3],["slope",3],["altitude",3],["hill",2],["steep",2]]},
@@ -1993,19 +2017,26 @@ async function smartMain(t, N){
   const ranked = intents.map(it=>({id:it.id, s:score(it)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
   /* store/feed questions after a rain answer lean to dry-season feeding */
   if (has(N,"store","hay","fodder","feed","prepare","stock up","silage") && (ctx.last==="rain"||has(N,"dry","season","enough","should"))) ranked.unshift({id:"kb:dryfeed", s:9});
+  S._lastN=N; S._lastT=t;
   const top = ranked[0];
   if (!top || top.s<2){
     if (ranked.length) return clarify(ranked);
     remember(ctx.last);
-    return botSay([`I'm not sure I understood${S.name?", "+S.name:""}. Is it about the *rain*, your *cattle*, the *pasture* or a *group*? A few words more and I'll answer directly.`]);
+    const guess = has(N,"grass","pasture","green","grazing")?"grass_now" : has(N,"rain","weather","cloud","sun")?"forecast_now" : has(N,"cow","cows","cattle","herd","milk")?"milk_model" : has(N,"water","dam","borehole")?"water" : has(N,"tick","ticks","sick","disease")?"diseases" : null;
+    if (guess==="forecast_now") return answerForecast(N);
+    if (guess) return answerIntent(guess, N, t);
+    return botSay([{html:wa(`Here is what I can do for ${S.farm?farmNm():"your farm"} right now. Tap one, or ask in your own words:`)+`<div class="try">${["How is my grass?","Will it rain today?","When should I graze?","Where is water?","How much milk will my cows give?","Which acaricide for my ticks?","Where can I sell my milk?"].map(x=>`<button type="button" class="chip" data-say="${esc(x)}">${esc(x)}</button>`).join("")}</div>`}]);
   }
   return answerIntent(top.id, N, t);
 }
 
+/* Answer first, never "do you mean…?": take the best guess, answer it, and offer the runner-up in one line. */
+const ALT_LABEL={rain:"the rain outlook",temp:"temperature",capacity:"how many cows the farm can carry",biomass:"grass over the years",image:"the satellite picture",report:"a PDF report",farmsize:"the farm's size",terrain:"elevation and slope",grass_now:"how the grass is now",pasture_near:"where the grass is greenest near you",water:"water points",forecast:"today's weather"};
 async function clarify(ranked){
-  const label={rain:"the rain outlook",temp:"temperature",capacity:"how many cows the farm can carry",biomass:"how the grass is doing",image:"a satellite picture",report:"a PDF report",farmsize:"the farm's size",terrain:"elevation and slope"};
-  const opts=ranked.map(r=>label[r.id] || (r.id.startsWith("kb:")?KB.find(k=>"kb:"+k.id===r.id)?.kw[0]:null)).filter(Boolean).slice(0,2);
-  return botSay([opts.length===2?`Do you mean *${opts[0]}* or *${opts[1]}*?`:`Do you mean *${opts[0]}*? Tell me a little more and I'll answer.`]);
+  const [first, second] = ranked; S.ctx={...(S.ctx||{}), alt: second ? second.id : null};
+  await answerIntent(first.id, S._lastN||"", S._lastT||"");
+  const alt = second && (ALT_LABEL[second.id] || (second.id.startsWith("kb:")?KB.find(k=>"kb:"+k.id===second.id)?.kw[0]:null));
+  if (alt) addBubble("sys", esc(`If you meant ${alt}, say "${alt}".`));
 }
 
 async function answerFarmData(kind, N){
@@ -2327,6 +2358,7 @@ async function answerIntent(id, N, t){
     case "market": return answerMarket(N);
     case "milk_market": return answerMilk(N);
     case "graze_time": return answerGrazeTime(N);
+    case "grass_now": return answerGrassNow(N);
     case "milk_model": return answerMilkFromPasture(N);
     case "day_plan": return answerDayPlan(N);
     case "water": return answerWater(N);
@@ -2989,6 +3021,7 @@ async function send(text){
   } finally { busy=false; renderQuick();
     const ins=chat.querySelectorAll(".msg.in"); if (ins.length>mark0) addVoteBar(ins[ins.length-1], t); }
 }
+document.addEventListener("click",e=>{ const c=e.target.closest&&e.target.closest("#chat [data-say]"); if (c && !busy) send(c.dataset.say); });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-lang]"); if (!b || S.stage!=="lang") return; send(b.textContent); });
 $("wa-form").addEventListener("submit",e=>{ e.preventDefault(); const i=$("wa-text"); const v=i.value; i.value=""; send(v); });
 $("sms-form").addEventListener("submit",e=>{ e.preventDefault(); const i=$("sms-text"); const v=i.value.trim(); i.value=""; if(v) neighbourSends(v); });
