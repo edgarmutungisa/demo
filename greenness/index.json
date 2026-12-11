@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09T16:58+00:00",
+ "generated_at": "2026-12-11T06:00+00:00",
  "window": [
-  "2026-11-09",
-  "2026-12-09"
+  "2026-11-11",
+  "2026-12-11"
  ],
  "latest_image": "2026-12-09",
  "tile_deg": 0.1,
@@ -107,7 +107,7 @@
   "t4_301",
   "t4_302"
  ],
- "pasture_cells": 39330,
+ "pasture_cells": 39142,
  "failed_tiles": [],
  "source": "Sentinel-2 L2A NDVI, median of clear pixels (Cloud Score+ >= 0.60) in the last 30 days; grass and shrub land from ESA WorldCover 2021; protected areas (WDPA) removed"
 }
