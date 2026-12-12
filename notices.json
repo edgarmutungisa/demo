@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T23:41Z",
+ "generated_at": "2026-12-12T14:54Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -24,15 +24,15 @@
    "url": "https://www.agriculture.go.ug/feed/?paged=2",
    "ok": true,
    "items_read": 10,
-   "kept": 1,
+   "kept": 0,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 6,
+   "not_animal_health": 5,
    "duplicate": 0,
    "untrusted_names": [],
    "newest_seen": "2025-08-21",
-   "older_than_latest": 3
+   "older_than_latest": 5
   },
   {
    "id": "maaif_p3",
@@ -165,8 +165,17 @@
    "id": "maaif_s5",
    "name": "MAAIF (agriculture.go.ug), site search: animal disease",
    "url": "https://www.agriculture.go.ug/?s=animal+disease&feed=rss2",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items_read": 10,
+   "kept": 1,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 1,
+   "duplicate": 2,
+   "untrusted_names": [],
+   "newest_seen": "2025-10-20",
+   "older_than_latest": 6
   },
   {
    "id": "moh",
@@ -284,8 +293,16 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 10,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-12-03"
   },
   {
    "id": "naro_s0",
@@ -382,38 +399,40 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 22,
-   "kept": 4,
+   "items_read": 23,
+   "kept": 3,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 9,
-   "not_animal_health": 9,
+   "untrusted_publisher": 10,
+   "not_animal_health": 10,
    "duplicate": 0,
    "untrusted_names": [
     "Kilimo News",
     "The Tanzania Times",
     "Wisevoter",
+    "UG Diplomat",
     "ReliefWeb",
     "The Namibian",
     "News24",
     "Mwanzo TV",
     "3tres3.com"
    ],
-   "newest_seen": "2026-12-09"
+   "newest_seen": "2026-12-12"
   },
   {
    "id": "gnews_diseases",
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 23,
+   "items_read": 24,
    "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 11,
+   "untrusted_publisher": 12,
    "not_animal_health": 7,
    "duplicate": 1,
    "untrusted_names": [
+    "People Daily",
     "Eye Radio",
     "Al Jazeera",
     "Ветеринария и жизнь",
@@ -426,25 +445,23 @@
     "All about feed",
     "3tres3.com"
    ],
-   "newest_seen": "2026-12-02"
+   "newest_seen": "2026-12-12"
   },
   {
    "id": "gnews_control",
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 48,
+   "items_read": 46,
    "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 23,
+   "untrusted_publisher": 21,
    "not_animal_health": 19,
    "duplicate": 5,
    "untrusted_names": [
     "Britannica",
-    "Social News XYZ",
-    "Dairynews.today",
-    "open.kg",
+    "Africa.com",
     "Dairy News Today",
     "Kilimo News",
     "Nature World News",
@@ -455,9 +472,11 @@
     "Business Daily",
     "Sri Lanka Guardian",
     "TheCable",
-    "GOV.UK blogs"
+    "GOV.UK blogs",
+    "Al Jazeera",
+    "All about feed"
    ],
-   "newest_seen": "2026-12-11"
+   "newest_seen": "2026-12-12"
   },
   {
    "id": "allafrica",
@@ -581,19 +600,6 @@
    "publisher": "Nilepost",
    "category": "outbreak",
    "districts": []
-  },
-  {
-   "id": "37b234d8c577",
-   "title": "Foot and mouth disease hits Nakasongola",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQks0MEdtODdZNWVCT1F1dXh4YkFsZ3dLMDUxRkV4Y2lUMnUxNzhqV0FuUkNlRDZDUlA1YVVLdXpNb3dQUmI2Wjh1MHFvYmE3TVNsZE42UFd4aW5SazMxR0o1RGE4aU03UU9zUXBpQlpfNllkaEJDU0lqdU1mcDJqT2dDeVAwZ3VvTXNEYnFJbERmRzIyTTc1ell5aWp3MXc?oc=5",
-   "published": "2026-09-17T07:00Z",
-   "source": "Google News: FMD in Uganda",
-   "source_kind": "news",
-   "publisher": "NewVision.co.ug",
-   "category": "outbreak",
-   "districts": [
-    "Nakasongola"
-   ]
   },
   {
    "id": "c29e384f77f2",
