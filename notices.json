@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T14:23Z",
+ "generated_at": "2026-12-15T12:05Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -181,44 +181,36 @@
    "id": "moh",
    "name": "Ministry of Health (health.go.ug)",
    "url": "https://health.go.ug/feed/",
-   "ok": true,
-   "items_read": 20,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 20,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-09"
+   "ok": false,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "moh_s0",
    "name": "Ministry of Health (health.go.ug), site search: anthrax",
    "url": "https://health.go.ug/?s=anthrax&feed=rss2",
    "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "moh_s1",
    "name": "Ministry of Health (health.go.ug), site search: rabies",
    "url": "https://health.go.ug/?s=rabies&feed=rss2",
    "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "moh_s2",
    "name": "Ministry of Health (health.go.ug), site search: rift valley fever",
    "url": "https://health.go.ug/?s=rift+valley+fever&feed=rss2",
    "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "moh_s3",
    "name": "Ministry of Health (health.go.ug), site search: zoonotic",
    "url": "https://health.go.ug/?s=zoonotic&feed=rss2",
    "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "dda",
@@ -385,26 +377,26 @@
    "url": "https://www.mediacentre.go.ug/feed/",
    "ok": true,
    "items_read": 40,
-   "kept": 2,
+   "kept": 1,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 38,
+   "not_animal_health": 39,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-11"
+   "newest_seen": "2026-12-13"
   },
   {
    "id": "gnews_fmd",
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 22,
-   "kept": 3,
+   "items_read": 36,
+   "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 9,
-   "not_animal_health": 10,
+   "untrusted_publisher": 12,
+   "not_animal_health": 20,
    "duplicate": 0,
    "untrusted_names": [
     "UG Diplomat",
@@ -413,22 +405,22 @@
     "Mwanzo TV",
     "3tres3.com"
    ],
-   "newest_seen": "2026-12-13"
+   "newest_seen": "2026-12-15"
   },
   {
    "id": "gnews_diseases",
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 23,
-   "kept": 4,
+   "items_read": 22,
+   "kept": 3,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 11,
    "not_animal_health": 7,
    "duplicate": 1,
    "untrusted_names": [
-    "Eye Radio",
+    "NewsBreak: Local News & Alerts",
     "Al Jazeera",
     "Ветеринария и жизнь",
     "Business Daily",
@@ -440,38 +432,38 @@
     "All about feed",
     "3tres3.com"
    ],
-   "newest_seen": "2026-12-02"
+   "newest_seen": "2026-12-11"
   },
   {
    "id": "gnews_control",
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 56,
-   "kept": 2,
+   "items_read": 75,
+   "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 29,
-   "not_animal_health": 20,
-   "duplicate": 5,
+   "untrusted_publisher": 31,
+   "not_animal_health": 38,
+   "duplicate": 6,
    "untrusted_names": [
     "UG Diplomat",
     "RFI",
-    "Centers for Disease Control and Prevention | CDC (.gov)",
-    "Britannica",
+    "Watchdog Uganda",
     "CIDRAP",
     "Dairy News Today",
     "뉴스1",
-    "Nature World News",
     "Think Global Health",
     "Food Business Middle East & Africa",
     "World Vision",
     "Uganda Broadcasting Corporation",
     "Dairynews.today",
     "Business Daily",
-    "Sri Lanka Guardian"
+    "Sri Lanka Guardian",
+    "Africanews",
+    "BBC"
    ],
-   "newest_seen": "2026-12-13"
+   "newest_seen": "2026-12-15"
   },
   {
    "id": "allafrica",
@@ -486,10 +478,23 @@
    "not_animal_health": 30,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-14"
+   "newest_seen": "2026-12-15"
   }
  ],
  "notices": [
+  {
+   "id": "16517f3d70b5",
+   "title": "FMD outbreak threatens Christmas livestock trade in Kiruhura",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUXpzX0kzY0w0My1JMHlZTGhGeThkT2VwQVlxY0lXLVp6VUdUdzNnVGhuVEtoc2JGckhtZjlMZHFVRUk5NldYbUNsWWRUcUU2cGRvN1hHRkhESnNBX0E1TGlIU2NNalZWMmttXzBXd2hpejlodXJqa3ZUNTVUR3VhVU15YkJPQ0hXQURVeEJiRTFjSmVBSDQ1blZ6Sjg0cjZVMGMwdUk0XzZtTE82THE1SGd6d2JwMlU?oc=5",
+   "published": "2026-12-15T09:26Z",
+   "source": "Google News: FMD in Uganda",
+   "source_kind": "news",
+   "publisher": "Daily Monitor",
+   "category": "outbreak",
+   "districts": [
+    "Kiruhura"
+   ]
+  },
   {
    "id": "2440be288c06",
    "title": "President Museveni To Award South Africa's Ramaphosa For Promoting Uganda’s Ankole Cattle",
@@ -537,19 +542,6 @@
    "category": "advisory",
    "districts": [
     "Nakasongola"
-   ]
-  },
-  {
-   "id": "ca29636e7fdb",
-   "title": "Hundreds Join Kampala Dog Walk to Promote Rabies Prevention",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQmg0T0tHVWkxS3p4Vmc4TzNoeVEtUlVUZFU0TjllMDlrUkVNa0tqMHlpSldxRkZQWkJhSDJ4bi1XWmVRRzhaYmZkV2R5WnQ1bFBkbVcxRm1BaVVWTG5XUU1zQk9lQzg4bHVMT0xNaGlNZjhVU2RiUFRRdXVydDA0dy1xLW5kYl9DNFNoanBRRzJFUGRrWGhJRW930gGiAUFVX3lxTE1IdUhtc2xrR29hMjBsYUlzYkJha2tvUzBJcUl4THBId2J4QXRwcTd5bGdveVlUYnpmVHc4YmVMWTF4MXpzYklNWlUtQThXb2RXY3E1TlRINUNBR2lRMU4zeDdrLTZzdVdvSlRjUzFIdzNzaFNDbkRwQS1QbmlITFg5RUdnT2x4S0FGMTktZnpSWVlPNmJzTWQxN0p1ZkZUb3UzUQ?oc=5",
-   "published": "2026-09-29T07:00Z",
-   "source": "Google News: other animal diseases in Uganda",
-   "source_kind": "news",
-   "publisher": "Nilepost",
-   "category": "advisory",
-   "districts": [
-    "Kampala"
    ]
   },
   {
@@ -601,38 +593,12 @@
    "title": "Foot and mouth disease hits Nakasongola",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQks0MEdtODdZNWVCT1F1dXh4YkFsZ3dLMDUxRkV4Y2lUMnUxNzhqV0FuUkNlRDZDUlA1YVVLdXpNb3dQUmI2Wjh1MHFvYmE3TVNsZE42UFd4aW5SazMxR0o1RGE4aU03UU9zUXBpQlpfNllkaEJDU0lqdU1mcDJqT2dDeVAwZ3VvTXNEYnFJbERmRzIyTTc1ell5aWp3MXc?oc=5",
    "published": "2026-09-17T07:00Z",
-   "source": "Google News: livestock quarantines and vaccination in Uganda",
+   "source": "Google News: FMD in Uganda",
    "source_kind": "news",
    "publisher": "NewVision.co.ug",
    "category": "outbreak",
    "districts": [
     "Nakasongola"
-   ]
-  },
-  {
-   "id": "c29e384f77f2",
-   "title": "Nakasongola bans livestock movement as FMD kills 55 cows",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQamEydzI1eFNZdmM5Tjh0blZBd2ZlSk80cmRHTTE4NGNpOGV0ZVZlN2JYLTk0UEdLZ0NZWGF5Y0x3NW5wamN3c1lXRXZuZnlMZ3FDS2g4b29uY2RYNkgxSkxpX1luWWFBM3BjWWpYU1J5LWVxdWV5eXhMOGVxNmhULXkxdEdDMmRUX1g3MUU1X1E4a096VGFmQlBLWE5LWXdnckZ1VjY2aWkycWgycENvMDlR?oc=5",
-   "published": "2026-09-16T07:00Z",
-   "source": "Google News: FMD in Uganda",
-   "source_kind": "news",
-   "publisher": "Daily Monitor",
-   "category": "quarantine",
-   "districts": [
-    "Nakasongola"
-   ]
-  },
-  {
-   "id": "3f17641697b0",
-   "title": "Cattle scarcity, movement ban stall restocking in Apac",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZ3k0SkxmV2NVSjFXWmdoMUNCdmxjWVRUNldKejdrU0JHU1hhelA0aElXM242SEhmaHNGQ0FkcXNRbTROZXlYenB5TUEwVWlIWDNSczh5dUQ2ZTJ3SUhOdHFDallLdTVGNlk4ZWs4VmZyTGRUd2ZGbjlaQk9oV0NkaFVLMVR1MXdPa2YyV0FZcFA5VGV5LXZlWmZfUkZORmJBbTVmTzhkaVBKT01IUFE?oc=5",
-   "published": "2026-09-16T07:00Z",
-   "source": "Google News: livestock quarantines and vaccination in Uganda",
-   "source_kind": "news",
-   "publisher": "Daily Monitor",
-   "category": "quarantine",
-   "districts": [
-    "Apac"
    ]
   },
   {
