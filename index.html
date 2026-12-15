@@ -200,6 +200,12 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:18px 84px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 /* feedback */
 .fb-fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.msg.brief{font-size:15.5px}
+.msg.brief .do{display:block;margin-top:4px}
+.msg.brief .basis{display:block;margin-top:4px;font-size:12.5px;opacity:.75}
+.msg.brief .more{display:block;margin-top:8px;min-height:36px;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 13px/1 inherit;cursor:pointer}
+.msg.brief .more:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.det{display:flex;flex-direction:column;gap:inherit;opacity:.95}
 .app-install{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .app-install button{background:var(--band-fg);color:var(--band);border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:700 14px/1 var(--f-mono,monospace);cursor:pointer}
 .app-install button:focus-visible{outline:3px solid var(--band-fg);outline-offset:3px}
@@ -2020,7 +2026,7 @@ async function smartMain(t, N){
   if (has(N,"best month to sell","will prices","price go up","prices go up","prices rise","prices next","when to sell","when should i sell","price outlook")) return answerPriceOutlook(N);
   if (has(N,"enough grass","enough feed","enough pasture","feed gap","run out of grass","run out of feed","should i sell","destock","how much hay","hay do i need","feed ahead","feed for")) return answerFeedOutlook(N);
   if (has(N,"disease risk","risk next","next weeks","coming weeks","risk outlook")) return answerRiskOutlook(N);
-  if (!has(N,"usually","normally","history","historical","20 years") && has(N,"when will the rains start","when will the rain start","rains start","rain start","start raining","when will it rain","should i plant","plant now","when to plant","rains come","rain come")) return answerOnsetOutlook(N);
+  if (!has(N,"usually","normally","history","historical","20 years") && !/\b(which|what)\b.*\b(grass|pasture|fodder|seed|variety)/i.test(String(N)) && has(N,"when will the rains start","when will the rain start","rains start","rain start","start raining","when will it rain","should i plant","plant now","when to plant","rains come","rain come")) return answerOnsetOutlook(N);
   if (has(N,"outlook","coming season","next season","coming months","next 3 months","next three months","be dry","be a dry","be wet","drought","el nino","season forecast","predict","prediction","what is likely","what will happen")) return answerOutlook(N);
   if (has(N,"morning message","morning messages","morning sms","every morning","daily message","daily update","daily updates","daily sms","each morning","6am","6 am")) return answerMorning(N);
   if (has(N,"weather alerts","alerts","alert me","warn me","notify me")) return answerAlerts(N);
@@ -2316,7 +2322,8 @@ async function answerOutlook(N){
   const best = cmb || s, dry = best && best.probabilities.below_normal>=0.5;
   S.lastAnswer=smsFit(`Outlook ${s?s.label:""}: ${best?best.headline:""}. ${on.most_likely?`Rains most likely start ~${fmtD(on.most_likely)}.`:""} ${dry?"Store feed and water now.":""}`);
   const ll=localLine(o);
-  return botSay([`*Outlook${s?` for ${s.label}`:""}: ${best?best.headline:o.months[0]?.headline||"no clear signal"}.*${cmb?` _(From ${o.regional_records?cmb.basis.replace("the farm's own records","your area's own records").replace("your farm's own records","your area's own records"):cmb.basis}${cmb.sources_agree===false?"; the two disagree, so treat it with care":""}.)_`:""} ${onsetLine}`,
+  const yn=/\b(dry|drier|drought)\b/i.test(String(N)) && best ? (best.probabilities.below_normal>=0.5?"*Yes.* ":best.probabilities.above_normal>=0.5||best.probabilities.near_normal>=0.5?"*No.* ":"*Not clear yet.* ") : "";
+  return botSay([`${yn}*Outlook${s?` for ${s.label}`:""}: ${best?best.headline:o.months[0]?.headline||"no clear signal"}.*${cmb?` _(From ${o.regional_records?cmb.basis.replace("the farm's own records","your area's own records").replace("your farm's own records","your area's own records"):cmb.basis}${cmb.sources_agree===false?"; the two disagree, so treat it with care":""}.)_`:""} ${onsetLine}`,
     ...(ll?[ll]:[]),
     `*Now:* ${now30(r)}.`,
     `*What to do:* ${dry?"Plan for a hard dry season: store hay or silage now, keep water, and consider selling weaker animals early while prices hold.":"Keep normal plans, and re-check every week: the outlook can change."} Ask _will I have enough grass for 12 cows?_ to check your feed.`,
@@ -2344,18 +2351,25 @@ async function answerOnsetOutlook(N){
 async function answerFeedOutlook(N){
   if (!S.farm) return needFarm();
   const h=parseHerd(N); const herd={n:h.n ?? S.ctx?.herd?.n, w:h.w ?? S.ctx?.herd?.w};
-  if (!herd.n){ S.pending="feed_herd"; return botSay(["To check your feed ahead, how many cattle do you keep, and about how heavy is a typical one? e.g. *12 cows, ~300 kg*."]); }
-  if (!herd.w) herd.w=300;
-  S.ctx={...(S.ctx||{}), herd}; const r=await withThinking("Forecasting grass and feed for your herd…", predictAll); if (r.unavailable) return noData("seasonal forecast and rainfall records"); const o=r.outlook;
+  const herdKnown=!!herd.n; if (!herd.w) herd.w=300;
+  if (!herdKnown) herd.n=1;   /* herd not given: answer with how many cows the grass feeds (owner's rule: no clarifying questions) */
+  if (herdKnown) S.ctx={...(S.ctx||{}), herd}; const r=await withThinking("Forecasting grass and feed for your herd…", predictAll); if (r.unavailable) return noData("seasonal forecast and rainfall records"); const o=r.outlook;
   const months=o.months.slice(0,4); const share=c=>{ const tot=r.clim.rain_monthly_normal_mm.reduce((q,x)=>q+x.mean,0); return c/tot; };
   const forage=months.map(m=>{ const nm=r.clim.rain_monthly_normal_mm.find(x=>x.month===FD_MONTHS[+m.month.split("-")[1]-1]); const base=SAMPLE_BIOMASS*S.farm.ha*share(nm?nm.mean:80); const z=(m.probabilities.above_normal-m.probabilities.below_normal)*1.2; return [base*Math.max(0.3,1+0.25*(z-1)), base*Math.max(0.3,1+0.25*z), base*(1+0.25*(z+1))]; });
   const fb=prFeedBalance(months.map(m=>m.label), forage, herd.n, herd.w); mark("pr_feed"); checkPred(); remember("feedfc");
-  tableBubble(`Feed ahead for ${herd.n} cattle of ${herd.w} kg`, ["Month","Grass t","Herd needs t","Balance","Chance of gap"], fb.months.map(x=>[x.month, x.usable_forage_t.toFixed(1), x.herd_demand_t.toFixed(1), (x.balance_t>=0?"+":"")+x.balance_t.toFixed(1), Math.round(x.probability_of_gap*100)+"%"]), r.real.forecast?"forecast estimate":"sample");
+  tableBubble(herdKnown?`Feed ahead for ${herd.n} cattle of ${herd.w} kg`:`Feed ahead for one cow of ${herd.w} kg (herd not given)`, ["Month","Grass t","Herd needs t","Balance","Chance of gap"], fb.months.map(x=>[x.month, x.usable_forage_t.toFixed(1), x.herd_demand_t.toFixed(1), (x.balance_t>=0?"+":"")+x.balance_t.toFixed(1), Math.round(x.probability_of_gap*100)+"%"]), r.real.forecast?"forecast estimate":"sample");
   const grassP=months.length?Math.round(months.reduce((a,m)=>a+m.probabilities.below_normal,0)/months.length*100):null;
-  S.lastAnswer=smsFit(fb.first_gap_month?`Feed gap likely from ${fb.first_gap_month}: store ~${(fb.total_gap_t_dm/0.85).toFixed(1)} t hay (${fb.hay_needed_small_bales} bales) or keep ~${fb.head_the_worst_month_can_feed} animals.`:"No feed gap expected in the next months.");
-  return botSay([fb.first_gap_month ? `*A feed gap is likely from ${fb.first_gap_month}.* Over the next months your ${herd.n} animals will need about ${fb.total_gap_t_dm.toFixed(1)} t more dry matter than the grass gives.` : `*No feed gap expected* over the next ${months.length} months for ${herd.n} animals.`,
-    fb.first_gap_month ? `*What to do:* before ${fb.first_gap_month}, store about *${(fb.total_gap_t_dm/0.85).toFixed(1)} t of hay* (≈${fb.hay_needed_small_bales} small bales), or reduce the herd to about *${fb.head_the_worst_month_can_feed} animal${fb.head_the_worst_month_can_feed===1?"":"s"}*. Selling before the dry months usually gets a better price than selling thin animals later.` : "Keep cutting and storing some hay while the grass is good, as a reserve.",
-    `_Grass is ${grassP!=null&&grassP>=50?`likely thinner than normal over these months (≈${grassP}% chance)`:"expected near normal"}. Estimate from the rain outlook, your farm size and biomass (sample in the demo; the real tool uses your farm's own grass-versus-rain model). ${TRACK_LINE}_`]);
+  const head=fb.head_the_worst_month_can_feed, cows=k=>`${k} cow${k===1?"":"s"}`, last=months.length?months[months.length-1].label:"the next months";
+  const note=`_Grass is ${grassP!=null&&grassP>=50?`likely thinner than normal over these months (≈${grassP}% chance)`:"expected near normal"}. Estimate from the rain outlook, your farm size and biomass (sample in the demo; the real tool uses your farm's own grass-versus-rain model). ${TRACK_LINE}_`;
+  if (!herdKnown){ S.pending="feed_herd";
+    S.lastAnswer=smsFit(`${S.farm.name}: grass feeds about ${cows(head)} of ${herd.w} kg through ${last}. More than that needs hay.`);
+    return botSay([`*Your grass feeds about ${cows(head)} of ${herd.w} kg* through ${last} (sample grass data).`,
+      `*What to do:* if you keep more than ${head}, store hay now. Tell me your herd (e.g. _12 cows_) for an exact check.`, note]); }
+  S.lastAnswer=smsFit(fb.first_gap_month?`No, not enough grass from ${fb.first_gap_month}: it feeds ~${head} of your ${herd.n}. Store ~${(fb.total_gap_t_dm/0.85).toFixed(1)} t hay (${fb.hay_needed_small_bales} bales) or keep ~${head}.`:`Yes, enough grass for your ${herd.n} cows through ${last}.`);
+  return botSay([fb.first_gap_month ? `*No, not enough grass from ${fb.first_gap_month}.* It feeds about ${head} of your ${herd.n} cows then (sample grass data).` : `*Yes, enough grass for your ${cows(herd.n)}* through ${last} (sample grass data).`,
+    fb.first_gap_month ? `*What to do:* before ${fb.first_gap_month}, store about *${(fb.total_gap_t_dm/0.85).toFixed(1)} t of hay* (≈${fb.hay_needed_small_bales} small bales), or keep about *${cows(head)}*. Selling before the dry months usually gets a better price than selling thin animals later.` : "*What to do:* keep cutting and storing some hay while the grass is good, as a reserve.",
+    fb.first_gap_month ? `Over the next months your ${herd.n} animals need about ${fb.total_gap_t_dm.toFixed(1)} t more dry matter than the grass gives.` : `No month in the next ${months.length} runs short for ${herd.n} animals.`,
+    note]);
 }
 async function answerRiskOutlook(N){
   if (!S.farm) return needFarm();
@@ -2552,12 +2566,12 @@ async function answerIntent(id, N, t){
 async function carrying(n, w, wAssumed){
   if (!n){ const ha=S.farm.ha, idealAU=SAMPLE_BIOMASS*ha/8.2, head=Math.floor(idealAU*450/w); mark("stock"); remember("capacity","dryfeed");
     S.lastAnswer=`${S.farm.name}: pasture carries about ${head} cattle of ${w} kg (${fmt(idealAU)} AU) on ${fmt(ha)} ha.`;
-    return botSay([`*${S.farm.name} can carry about ${head} cattle* of ${w} kg${wAssumed?" (typical local Ankole or Zebu)":""} all year on ${fmt(ha)} ha${S.farm.approx?" (approximate area: send the size, e.g. _8 acres_, to make it exact)":""}. That is ${fmt(idealAU)} animal units, from ${fmt(SAMPLE_BIOMASS)} t/ha of dry pasture a year (sample) and the LAPIG formula.`,
+    return botSay([`*${S.farm.name} can carry about ${head} cattle* of ${w} kg${wAssumed?" (typical local Ankole or Zebu)":""} all year on ${fmt(ha)} ha (sample grass data)${S.farm.approx?" (approximate area: send the size, e.g. _8 acres_, to make it exact)":""}. That is ${fmt(idealAU)} animal units, from ${fmt(SAMPLE_BIOMASS)} t/ha of dry pasture a year (sample) and the LAPIG formula.`,
       "Tell me how many you keep (e.g. _I have 20_) and I'll say if you're over or under."]); }
   const ha = S.farm.ha, forage = SAMPLE_BIOMASS*ha, idealAU = forage/8.2, actualAU = n*w/450;
   const idealPerHa = idealAU/ha, actualPerHa = actualAU/ha;
   const idealHead = Math.floor(idealAU*450/w);
-  const verdict = (actualAU<=idealAU ? `Your ${n} animals are *within* what the pasture can carry.` : `Your ${n} animals are *above* what the pasture can carry, by about ${Math.ceil(n-idealHead)} head. Extra fodder or a smaller herd would close the gap.`) + (wAssumed?" _(Assuming about 300 kg each; tell me if they are heavier.)_":"");
+  const verdict = (actualAU<=idealAU ? `*Yes, your ${n} animals fit.* The grass carries about ${idealHead} of ${w} kg all year (sample grass data).` : `*No, too many: the grass carries about ${idealHead}, you keep ${n}.* (sample grass data)`) + (wAssumed?" _(Assuming about 300 kg each; tell me if they are heavier.)_":"");
   mark("stock"); S.ctx={...(S.ctx||{}), herd:{n,w}}; remember("capacity","dryfeed");
   S.lastAnswer = `${S.farm.name}: pasture carries about ${idealHead} cattle of ${w}kg (${fmt(idealAU)} AU). You keep ${n}. ${actualAU<=idealAU?"Within capacity.":"Reduce or add feed."}`;
   return botSay([
@@ -2567,8 +2581,9 @@ async function carrying(n, w, wAssumed){
       <tr><td>Ideal capacity (÷ 8.2)</td><td>${fmt(idealAU)} AU · ${fmt(idealAU*1.8)} TLU</td></tr>
       <tr><td>Your herd (${n} × ${w} kg ÷ 450)</td><td>${fmt(actualAU)} AU · ${fmt(actualAU*1.8)} TLU</td></tr>
       <tr><td>Per hectare</td><td>ideal ${fmt(idealPerHa,2)} · yours ${fmt(actualPerHa,2)} AU/ha</td></tr></tbody></table>`},
-    `${verdict} That's roughly *${idealHead} animal${idealHead===1?"":"s"} of ${w} kg* for the year. The 8.2 divisor keeps half the grass in reserve, because about 50% is lost to trampling. The biomass figure is a yearly average, and Uganda's dry months will be tighter.`,
-    "Ask _what if 20?_, or _sms me that_ to keep it on your phone."
+    verdict,
+    actualAU<=idealAU ? "*What to do:* keep the herd at this size or below; store some hay for the dry months." : `*What to do:* sell or move about *${Math.ceil(n-idealHead)}*, or buy hay or silage for them.`,
+    `The 8.2 divisor keeps half the grass in reserve, because about 50% is lost to trampling. The biomass figure is a yearly average, and Uganda's dry months will be tighter. Ask _what if 20?_, or _sms me that_ to keep it on your phone.`
   ]);
 }
 
@@ -2759,7 +2774,7 @@ const RULES = `You are DST Uganda, WWF Uganda's decision-support assistant for p
 How to answer:
 - Answer every question directly and correctly in context, whatever it is about: farming, livestock health, crops, markets, money, weather, the tool itself or general knowledge. Never deflect with a list of things you can do and never give a generic reply. If a question needs live information you do not have (today's market prices, news), say so in one short clause and still give the most useful concrete guidance, such as typical ranges or where to check.
 - Understand short, half-finished or misspelt messages ("rains?", "and feb", "12 of them ~300kg", "sms it", "tell the group truck 7am") from the conversation and the STATE. Work out what "it", "that", "them" or "the group" refers to, and answer the most likely meaning directly. Ask one short question only when a value you need is truly missing (for example the number or weight of the cattle).
-- Lead with the direct answer in the first sentence, then at most two or three short sentences of practical advice. Stay under 90 words unless the user asks for detail. Use WhatsApp formatting only: *bold*, _italic_, line breaks, "•" lists. No headings and no tables; the tools already show tables to the user.
+- Short answer first (the owner's rule; farmers do not read long messages): line 1 is the verdict in bold, Yes or No when the question allows it, or the one choice, with the key number or date ("*No, not enough grass from January: it feeds about 3 of your 12 cows.*"). Line 2 starts "*Do:*" with one action and a quantity or date. Then, as a separate paragraph, why, evidence, confidence and sources in at most three short sentences: the page folds that under a Details button. Stay under 90 words unless the user asks for detail. Never ask a question before the verdict. Use WhatsApp formatting only: *bold*, _italic_, line breaks, "•" lists. No headings and no tables; the tools already show tables to the user.
 - Use the tools for anything about this farm, its data, groups or SMS. Never state a farm figure (rain, biomass, area, carrying capacity, dates) unless it came from a tool result or the STATE. You may add general agronomy knowledge for Uganda (two rainy seasons, Ankole and Zebu cattle, pasture and fodder management, ticks) with typical ranges. Refer animal health and chemical questions to a vet or extension officer.
 - Call tools first and write the reply once, after them. Write nothing before a tool call.
 - Only pasture age is not available for Uganda: call farm_info with kind "unavailable_layer" for it. Soil, land cover and grass condition come from farm_data.
@@ -3155,6 +3170,34 @@ function restoreProfile(p){
 const FORGET_RX=/^\s*(forget me|delete my (data|details|farm)|log ?out|sign ?out|i am (a )?new (user|farmer)|new farmer)\s*[.!]*\s*$/i;
 const NEWFARM_RX=/^\s*(change|move|new|update|reset) (my )?(farm|location|pin)( location)?\s*[.!]*\s*$/i;
 
+/* ---------- short answers first (owner's rule) ----------
+   Farmers read one or two lines. After every answer, the bubbles it produced are folded into one short bubble:
+   the verdict (the answer's first finding, bold) and the first "What to do" sentence. Tables, reasons, sources
+   and caveats go under a Details button. Maps, buttons and short answers stay as they are. */
+const BRIEF_MIN=260;
+const plain=el=>{ const c=el.cloneNode(true); c.querySelectorAll(".t,.speak,.vote,.tag,.try,button").forEach(x=>x.remove()); return c.textContent.replace(/\s+/g," ").trim(); };
+const firstSentences=(s, max)=>{ const parts=s.split(/(?<=[.!?])(?<!\b(?:e\.g|i\.e|approx|no|vs)\.)\s+(?=[A-Z*_("“0-9])/i); let out=parts[0]||s;
+  for (let i=1;i<parts.length && (out+" "+parts[i]).length<=max;i++) out+=" "+parts[i]; return out; };
+function briefen(bubbles){
+  const ins=bubbles.filter(b=>b.classList.contains("in") && b.isConnected);
+  if (ins.length<2 && !(ins.length===1 && plain(ins[0]).length>BRIEF_MIN*1.6)) return null;
+  if (ins.some(b=>b.querySelector(".farmmap, .try, .langpick, input, select, textarea, form"))) return null;   /* maps and choices stay whole */
+  if (ins.reduce((a,b)=>a+plain(b).length,0)<BRIEF_MIN) return null;
+  const v=ins.find(b=>!b.querySelector("table") && plain(b).length>15 && !/^What to do/i.test(plain(b))); if (!v) return null;
+  const a=ins.find(b=>/^What to do/i.test(plain(b)));
+  const trim=s=>s.replace(/\s*\((?![^)]*\bsample\b)[^)]*\)/gi,"").replace(/\s+([.,;:])/g,"$1");
+  const verdict=trim(firstSentences(plain(v), 140)), act=a?trim(firstSentences(plain(a).replace(/^What to do:\s*/i,""), 120)):"";
+  const bold=verdict.match(/^(.+?[.!?:])(\s|$)/); const head=bold?bold[1]:verdict, rest=bold?verdict.slice(head.length):"";
+  const tg=ins.map(b=>b.querySelector(".tag")).find(Boolean), basis=tg?tg.textContent.trim():"";
+  const el=document.createElement("div"); el.className="msg in brief";
+  el.innerHTML=`<b>${esc(head)}</b>${esc(rest)}${act?`<span class="do"><b>Do:</b> ${esc(act)}</span>`:""}${basis?`<span class="basis">Based on: ${esc(basis.toLowerCase())}</span>`:""}<button type="button" class="more" aria-expanded="false">Details ▾</button><span class="t">${now()}</span>`;
+  const det=document.createElement("div"); det.className="det"; det.hidden=true;
+  ins[0].before(el); el.after(det); ins.forEach(b=>det.appendChild(b));
+  const btn=el.querySelector(".more");
+  btn.addEventListener("click",()=>{ det.hidden=!det.hidden; btn.setAttribute("aria-expanded", String(!det.hidden)); btn.textContent=det.hidden?"Details ▾":"Hide details ▴"; if (!det.hidden) det.scrollIntoView({block:"nearest", behavior:reduced?"auto":"smooth"}); });
+  chat.scrollTop=chat.scrollHeight; return el;
+}
+
 /* ---------- wiring ---------- */
 let busy=false;
 async function send(text){
@@ -3174,9 +3217,10 @@ async function send(text){
       if (!ok) await assistant(t);
     }
   } finally { busy=false; saveProfile(); renderQuick();
-    const ins=chat.querySelectorAll(".msg.in"); if (ins.length>mark0) addVoteBar(ins[ins.length-1], t);
-    const fresh=[...ins].slice(mark0); fresh.forEach(addSpeakButton);
-    if (voiceTurn){ voiceTurn=false; const txt=fresh.map(speechText).filter(Boolean).join(". "); speakText(txt); } }
+    const fresh=[...chat.querySelectorAll(".msg.in")].slice(mark0); fresh.forEach(addSpeakButton);
+    const brief=briefen(fresh); if (brief) addSpeakButton(brief);
+    const last=brief || fresh[fresh.length-1]; if (last) addVoteBar(last, t);
+    if (voiceTurn){ voiceTurn=false; const txt=(brief?[brief]:fresh).map(speechText).filter(Boolean).join(". "); speakText(txt); } }
 }
 document.addEventListener("click",e=>{ const c=e.target.closest&&e.target.closest("#chat [data-say]"); if (c && !busy) send(c.dataset.say); });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-lang]"); if (!b || S.stage!=="lang") return; send(b.textContent); });
