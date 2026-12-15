@@ -10,7 +10,7 @@
    Never kept: live weather and short-range or seasonal forecasts (api / seasonal-api.open-meteo.com).
    An old "today" shown as today would mislead; offline, the page falls back to the prepared forecast
    for the 50 km area and says so. */
-const VERSION = "2026-12-15a";
+const VERSION = "2026-12-15b";
 const SHELL = "dst-shell-" + VERSION, DATA = "dst-data-v1", TILES = "dst-tiles-v1";
 const TILE_MAX = 3000, TILE_DAYS = 30;
 const LEAFLET = ["https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",

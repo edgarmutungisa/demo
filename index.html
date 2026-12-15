@@ -1870,6 +1870,7 @@ async function autoRegister(ha, name, lead){
   const locApprox = S.locApprox || (S.farm && S.farm.lat===S.draft.lat && S.farm.lon===S.draft.lon ? S.farm.locApprox : null); S.locApprox=null;
   S.farm = {...S.draft, locApprox, ha:area, radius, approx, district:S.district||null, name: name || (S.farm&&S.farm.name) || (S.name?`${S.name}'s farm`:"Your farm")};   /* the farmer's own name, only once they have given it */
   S.pending=null; S.draft={}; mark("farm"); remember("farm","capacity"); prefetchFarm(S.farm);   /* start loading the farm's own records now */
+  saveProfile();   /* a pin placed on the map or by GPS does not pass through send() */
   await botSay([...(lead||[]), {canvas:farmMap({editable:true}), caption:`*${S.farm.name}* is set${S.district?` in *${S.district} District*`:""}.${locApprox?` 📍 *Approximate location:* the centre of ${locApprox.label}, about ${locApprox.km} km either way. Answers use this point; send your farm's coordinates or tap *📍 Use my real location* for advice for your exact farm.`:""} ${approx&&!locApprox?`I've drawn about *${fmt(area)} ha* around your pin. Send the size (e.g. _8 acres_) to make it exact.`:`The white circle is *${fmt(area)} ha* (${fmt(area/0.404686,0)} acres).`}`}]);
   noticesForDistrict();
   if (S.queued){ const q=S.queued; S.queued=null; addBubble("sys", `Your question: “${esc(q)}”`); return assistant(q); }
@@ -2726,7 +2727,7 @@ function renderQuick(){
   else if (S.pending==="group_name") opts=[(S.district?S.district+" ":"")+"Dairy Farmers"];
   else if (!S.farm) opts=["📍 Use my real location","What can you do?"];
   else if (aiState==="on") opts=["season dry?","rains start when?","enough grass for 12 cows?","disease risk next weeks?","best month to sell?","can i trust this?","sms me that","my groups"];
-  else opts=["Will the season be dry?","When will the rains start?","Enough grass for my cows?","Disease risk next weeks?","How many cows can my farm carry?","Show my farm","Send me that by SMS","My groups"];
+  else opts=["Will the season be dry?","When will the rains start?","Enough grass for my cows?","Disease risk next weeks?","How many cows can my farm carry?","Show my farm","Send me that by SMS","My groups","Change my farm"];
   for (const o of opts){ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=o; b.addEventListener("click",()=>send(o)); q.appendChild(b); }
 }
 
@@ -3129,6 +3130,31 @@ async function fbLoad(){
   } catch (e) { box.innerHTML=""; const p=document.createElement("p"); p.className="fb-note"; p.textContent="Responses could not be loaded right now."; box.appendChild(p); }
 }
 
+/* ---------- remembered on this phone ----------
+   Language, name and farm are asked once. They are kept in this browser only (localStorage: nothing is sent anywhere),
+   so the next opening, online or offline, goes straight to questions. "Forget me" or "Start the demo again" clears them. */
+const PROFILE_KEY="dst-profile-v1";
+function saveProfile(){
+  if (!S || S.stage!=="main" || !S.name || !S.farm || !Number.isFinite(S.farm.lat)) return;
+  const had=!!lsGet(PROFILE_KEY);
+  lsSet(PROFILE_KEY, JSON.stringify({v:1, saved_at:new Date().toISOString(), lang:S.lang||"en", name:S.name, role:S.role||"Farmer",
+    farm:S.farm, district:S.district||null, gps:S.gps||null, paddocks:S.paddocks||null}));
+  if (!had && lsGet(PROFILE_KEY)) addBubble("sys", wa("Saved on this phone only: your name and farm. Next time DST Uganda opens straight to your questions, with or without internet. Say *forget me* to remove them, or *change my farm* to move it."));
+}
+function loadProfile(){ try { const p=JSON.parse(lsGet(PROFILE_KEY)||"null"); return p && p.v===1 && p.name && p.farm && Number.isFinite(p.farm.lat) ? p : null; } catch(e){ return null; } }
+function forgetProfile(){ try { localStorage.removeItem(PROFILE_KEY); } catch(e){} }
+function restoreProfile(p){
+  S.lang=p.lang||"en"; AI.lang=S.lang; S.name=p.name; S.role=p.role||"Farmer"; S.farm=p.farm; S.district=p.district||p.farm.district||null;
+  S.gps=p.gps||null; if (Array.isArray(p.paddocks) && p.paddocks.length) S.paddocks=p.paddocks;
+  S.stage="main"; mark("terms"); mark("farm"); prefetchFarm(S.farm);
+  const f=S.farm, where=S.district?` in *${S.district} District*`:"", pin=`📍 ${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}`;
+  const approx=f.locApprox?` (approximate: centre of ${f.locApprox.label})`:"";
+  addBubble("sys", wa(`Welcome back, ${S.name}. Using *${f.name||"your farm"}*${where}, ${pin}${approx}, saved on this phone on ${nDate(p.saved_at)}.`));
+  return botSay([{raw:lt("askAnything")}]);
+}
+const FORGET_RX=/^\s*(forget me|delete my (data|details|farm)|log ?out|sign ?out|i am (a )?new (user|farmer)|new farmer)\s*[.!]*\s*$/i;
+const NEWFARM_RX=/^\s*(change|move|new|update|reset) (my )?(farm|location|pin)( location)?\s*[.!]*\s*$/i;
+
 /* ---------- wiring ---------- */
 let busy=false;
 async function send(text){
@@ -3137,7 +3163,9 @@ async function send(text){
   busy=true;
   const t=text.trim(); addBubble("out", wa(t)); const mark0=chat.querySelectorAll(".msg.in").length;
   try {
-    if (/use my real location/i.test(t) && S.stage==="main" && aiState!=="on") { await useRealLocation(false); }
+    if (FORGET_RX.test(t)) { forgetProfile(); busy=false; boot(); addBubble("sys","Your name and farm were removed from this phone. Starting again."); return; }
+    if (NEWFARM_RX.test(t) && S.stage==="main" && S.farm) { await botSay([{canvas:pickMap({lat:S.farm.lat, lon:S.farm.lon, zoom:15}, false), caption:`Tap the new farm spot on the map, then *Use this point*. Or tap *📍 Use my real location* while standing at the farm, or type its coordinates or village and district. *${S.farm.name||"Your farm"}* stays saved until then.`}]); }
+    else if (/use my real location/i.test(t) && S.stage==="main" && aiState!=="on") { await useRealLocation(false); }
     else if (blocked(t) || S.stage!=="main" || aiState!=="on") { await assistant(t); }
     else if (/use my real location/i.test(t)) { await useRealLocation(true); }
     else {
@@ -3145,7 +3173,7 @@ async function send(text){
       const ok = await aiAssistant(msg);
       if (!ok) await assistant(t);
     }
-  } finally { busy=false; renderQuick();
+  } finally { busy=false; saveProfile(); renderQuick();
     const ins=chat.querySelectorAll(".msg.in"); if (ins.length>mark0) addVoteBar(ins[ins.length-1], t);
     const fresh=[...ins].slice(mark0); fresh.forEach(addSpeakButton);
     if (voiceTurn){ voiceTurn=false; const txt=fresh.map(speechText).filter(Boolean).join(". "); speakText(txt); } }
@@ -3187,13 +3215,14 @@ function startVoice(){
 $("wa-mic").addEventListener("click", startVoice);
 $("wa-form").addEventListener("submit",e=>{ e.preventDefault(); const i=$("wa-text"); const v=i.value; i.value=""; send(v); });
 $("sms-form").addEventListener("submit",e=>{ e.preventDefault(); const i=$("sms-text"); const v=i.value.trim(); i.value=""; if(v) neighbourSends(v); });
-$("reset").addEventListener("click",boot);
+$("reset").addEventListener("click",()=>{ forgetProfile(); boot(); });
 
 function boot(){
   fcGrid();
   S=fresh(); AI.turns=[]; AI.okTurns=[]; chat.innerHTML=""; lcd.querySelectorAll(".sms,.empty").forEach(n=>n.remove()); lcdEmpty();
   const d=document.createElement("div"); d.className="day"; d.textContent="Today"; chat.appendChild(d);
   addBubble("sys","Demo chat. Tap a suggestion or type your own message. Farm figures are sample data.");
+  const saved=loadProfile(); if (saved) restoreProfile(saved);   /* asked once: a returning farmer goes straight to questions */
   renderSteps(); renderGroups(); renderSmsChips(); renderQuick(); renderAiMode();
   setTimeout(noticePopup, 1500);
 }
