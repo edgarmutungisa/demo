@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T23:56Z",
+ "generated_at": "2026-12-20T05:13Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -133,8 +133,17 @@
    "id": "maaif_s3",
    "name": "MAAIF (agriculture.go.ug), site search: vaccination",
    "url": "https://www.agriculture.go.ug/?s=vaccination&feed=rss2",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 0,
+   "duplicate": 1,
+   "untrusted_names": [],
+   "newest_seen": "2025-10-20",
+   "older_than_latest": 9
   },
   {
    "id": "maaif_s4",
@@ -441,18 +450,18 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 74,
+   "items_read": 71,
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 38,
+   "untrusted_publisher": 35,
    "not_animal_health": 30,
    "duplicate": 6,
    "untrusted_names": [
     "The Eastleigh Voice",
     "UG Diplomat",
     "New Age BD",
-    "Social News XYZ",
+    "Africa.com",
     "Dairynews.today",
     "Latin Times",
     "Gavi, the Vaccine Alliance",
@@ -461,11 +470,11 @@
     "Think Global Health",
     "Food Business Middle East & Africa",
     "World Vision",
-    "Uganda Broadcasting Corporation",
     "Nature World News",
+    "Uganda Broadcasting Corporation",
     "DongA Science"
    ],
-   "newest_seen": "2026-12-18"
+   "newest_seen": "2026-12-19"
   },
   {
    "id": "allafrica",
