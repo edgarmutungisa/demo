@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T00:28Z",
+ "generated_at": "2026-12-21T10:48Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -133,17 +133,8 @@
    "id": "maaif_s3",
    "name": "MAAIF (agriculture.go.ug), site search: vaccination",
    "url": "https://www.agriculture.go.ug/?s=vaccination&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 0,
-   "duplicate": 1,
-   "untrusted_names": [],
-   "newest_seen": "2025-10-20",
-   "older_than_latest": 9
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "maaif_s4",
@@ -293,22 +284,47 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 10,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-12-19"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
+   "ok": true,
+   "items_read": 10,
+   "kept": 3,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 6,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-08-17"
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
+   "ok": true,
+   "items_read": 10,
+   "kept": 2,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 4,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2025-08-19",
+   "older_than_latest": 4
   },
   {
    "id": "uwa",
@@ -367,7 +383,7 @@
    "not_animal_health": 40,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-17"
+   "newest_seen": "2026-12-18"
   },
   {
    "id": "gnews_fmd",
@@ -378,8 +394,8 @@
    "kept": 3,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 22,
-   "not_animal_health": 11,
+   "untrusted_publisher": 23,
+   "not_animal_health": 10,
    "duplicate": 0,
    "untrusted_names": [
     "UG Diplomat",
@@ -387,23 +403,25 @@
     "The Tanzania Times",
     "ReliefWeb"
    ],
-   "newest_seen": "2026-12-19"
+   "newest_seen": "2026-12-20"
   },
   {
    "id": "gnews_diseases",
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 30,
+   "items_read": 31,
    "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 16,
+   "untrusted_publisher": 17,
    "not_animal_health": 9,
    "duplicate": 1,
    "untrusted_names": [
+    "PLOS",
+    "www.standardmedia.co.ke",
+    "Atlas Global de Riesgo",
     "Mwanzo TV",
-    "https://streamlinefeed.co.ke/",
     "Al Jazeera",
     "TRT Afrika",
     "Ветеринария и жизнь",
@@ -414,11 +432,9 @@
     "ethiopiatoday.net",
     "Addis Standard",
     "PreventionWeb.net",
-    "People Daily",
-    "PLOS",
-    "Health Policy Watch"
+    "People Daily"
    ],
-   "newest_seen": "2026-12-18"
+   "newest_seen": "2026-12-20"
   },
   {
    "id": "gnews_control",
@@ -429,25 +445,25 @@
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 35,
-   "not_animal_health": 27,
+   "untrusted_publisher": 34,
+   "not_animal_health": 28,
    "duplicate": 6,
    "untrusted_names": [
-    "Centers for Disease Control and Prevention | CDC (.gov)",
     "The Eastleigh Voice",
     "UG Diplomat",
     "New Age BD",
     "Africa.com",
     "Latin Times",
+    "Daily Voice Of Asia",
     "Gavi, the Vaccine Alliance",
-    "뉴스1",
     "OkayAfrica",
     "Think Global Health",
     "Food Business Middle East & Africa",
-    "World Vision",
     "Nature World News",
     "Uganda Broadcasting Corporation",
-    "Nature"
+    "Nature",
+    "DongA Science",
+    "BBC"
    ],
    "newest_seen": "2026-12-18"
   },
@@ -464,7 +480,7 @@
    "not_animal_health": 30,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-18"
+   "newest_seen": "2026-12-21"
   }
  ],
  "notices": [
