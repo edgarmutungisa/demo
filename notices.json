@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T02:44Z",
+ "generated_at": "2026-12-22T10:24Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -225,21 +225,21 @@
    "name": "Dairy Development Authority (dda.go.ug)",
    "url": "https://www.dda.go.ug/feed/",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   },
   {
    "id": "dda_s0",
    "name": "Dairy Development Authority (dda.go.ug), site search: milk",
    "url": "https://www.dda.go.ug/?s=milk&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   },
   {
    "id": "dda_s1",
    "name": "Dairy Development Authority (dda.go.ug), site search: dairy",
    "url": "https://www.dda.go.ug/?s=dairy&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>"
+   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   },
   {
    "id": "nagrc",
@@ -399,34 +399,35 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 42,
-   "kept": 3,
+   "items_read": 50,
+   "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 26,
-   "not_animal_health": 13,
+   "untrusted_publisher": 28,
+   "not_animal_health": 18,
    "duplicate": 0,
    "untrusted_names": [
+    "Farmers Review Africa",
     "APAnews - Agence de Presse Africaine",
     "UG Diplomat",
-    "The Tanzania Times",
-    "ReliefWeb"
+    "The Tanzania Times"
    ],
-   "newest_seen": "2026-12-21"
+   "newest_seen": "2026-12-22"
   },
   {
    "id": "gnews_diseases",
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 30,
-   "kept": 4,
+   "items_read": 28,
+   "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 16,
-   "not_animal_health": 9,
-   "duplicate": 1,
+   "untrusted_publisher": 17,
+   "not_animal_health": 10,
+   "duplicate": 0,
    "untrusted_names": [
+    "Howl.link",
     "PLOS",
     "www.standardmedia.co.ke",
     "Atlas Global de Riesgo",
@@ -440,10 +441,9 @@
     "ethiopiatoday.net",
     "Addis Standard",
     "PreventionWeb.net",
-    "People Daily",
-    "Health Policy Watch"
+    "People Daily"
    ],
-   "newest_seen": "2026-12-20"
+   "newest_seen": "2026-12-22"
   },
   {
    "id": "gnews_control",
@@ -454,10 +454,11 @@
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 36,
-   "not_animal_health": 27,
-   "duplicate": 7,
+   "untrusted_publisher": 38,
+   "not_animal_health": 28,
+   "duplicate": 4,
    "untrusted_names": [
+    "Farmers Review Africa",
     "Britannica",
     "The Eastleigh Voice",
     "https://streamlinefeed.co.ke/",
@@ -467,14 +468,13 @@
     "Dairynews.today",
     "The Cattle Site",
     "뉴스1",
+    "Nature World News",
     "Think Global Health",
     "Food Business Middle East & Africa",
     "World Vision",
-    "Uganda Broadcasting Corporation",
-    "DW.com",
-    "Nature"
+    "Uganda Broadcasting Corporation"
    ],
-   "newest_seen": "2026-12-21"
+   "newest_seen": "2026-12-22"
   },
   {
    "id": "allafrica",
@@ -489,10 +489,32 @@
    "not_animal_health": 30,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-21"
+   "newest_seen": "2026-12-22"
   }
  ],
  "notices": [
+  {
+   "id": "81f2fac34e06",
+   "title": "Uganda Targets 89 Million FMD Vaccine Doses Annually as Nakyesasa Factory Breaks Ground",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY3Q5RUVidzhuWUVRY0NJb295bDJhTGIwREhUQXdMcl85YmdCTlJCWFJIdjh5dG1wQW1NaGdSb29YcTBHTUVKOGVnaG9oQ3h6aEJESEFuU1B0SGE5X1ktbENfd3dYdnRfbnVHWE83NWEtWlhLQXRZa3EzSTVxemZBN1R6bkhNVmwxNG8yNXhpRjlYR1I3T2JBQlk2ZlFBeDJFb3k0cUdUQlVlcWZSNHBTYmMtOUZkd1JuaUJFYkNkX05KVGZpTFV4bdIB0AFBVV95cUxOelAzRVNxQ3U4OUJoY0o2NnlNbzczUHdSRDRWa29NU2IyMDdJTlhhQk95WWpRcEtkT0duQmduV0lnVDhvQVNDUDF5bUN2bmZUNm82al9kWGQtOGpwcXhzSjVQQ2E0c180YVJ1elJuSjl1OW53a0EwMjRINkZWeU5fWGt4c050QUtIenVPdjVNMUc3OWJ2VDgwUmlaR2hsUVBDa1hrWEt6MW8xQ3hrUExlLXY0aTBsRWRfS1BfMHpnVUN1dzM5ZldkRlNBLVQtV3hh?oc=5",
+   "published": "2026-12-22T08:18Z",
+   "source": "Google News: FMD in Uganda",
+   "source_kind": "news",
+   "publisher": "Nilepost",
+   "category": "advisory",
+   "districts": []
+  },
+  {
+   "id": "77237ec2adbb",
+   "title": "Uganda, Egypt Break Ground on Foot and Mouth Disease Vaccine Factory",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNVU0aUxyb1lJNmVoUEE3cWJPM0x0WnNZcUtMaDByYVd6Nl9va0J4cEh4U2NsUjBYWVNmZm9CalFaa29xczR5TFl2VVNKRzlMN3l6Wi1NMDZvN3pyMGxtLUc5UTdMOXZFcE1Jd0ZoRml4TWlEajcxN0pLZUlKWmJDN2FOQkdkVmdYdEZnY0xSWFBFRGVSUHBTTTFkbFpBNXZHcHpYQdIBrAFBVV95cUxNZ05Jck8zUHZsVFdCX280Q0poenJ5VjN1QW9SSk5nZW15cy12N082SVNhSkVnMDYzOUtXaWRseUxERk5HeDd1VjBqV2x6dUljN05HMUFtYkZnWkFFX0pZTlZCQ215RFlnbGtma0piZVdGbXRDbThUSU9naHV1cTVjTTRvQVFfMXNzaG5tRFJMZkdfZWkzQ1Y2UkVBamd5aTV2Q1dmWFJGZ2lRaWV5?oc=5",
+   "published": "2026-12-22T08:06Z",
+   "source": "Google News: FMD in Uganda",
+   "source_kind": "news",
+   "publisher": "Nilepost",
+   "category": "advisory",
+   "districts": []
+  },
   {
    "id": "8ed0bcb5fb9b",
    "title": "Three die as anthrax outbreak infects 13 in Lyantonde",
@@ -567,50 +589,6 @@
    "districts": [
     "Nakasongola"
    ]
-  },
-  {
-   "id": "b83b21d449b1",
-   "title": "Uganda Steps Up Rabies Elimination Efforts Ahead of 2030 Target",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTm5VNzRCSWtZMFJJcHUtNzduTkh5SDRDajlZd3dPdEh4U2xweXRTTkhiR3NQSTlfNUhRVWlRWTNNMnE5S0NoZWp3Q1pfUkJRdWJldjJjemhVdzJRMXZwTFVLY2tqOVNtV1RrMG1xT3JqTkRzcm9wcWFncjlPQ2FtSk1wbVNjZ0wybklJeXRjeElMSVZtUEZYakVGOW1aSV9xYnFMVNIBrAFBVV95cUxNcllOellZcnpJQVZ4eXBtRTBEdEpCMkxkUkI5YjIyUktWMTItekFFN2xGcHNSR2pJOTFhNDE1MUdCWVJlZTRuTjhWaUNjYTA2MHh5T3hIZ1lqRTRPVEYxNGNmSzNYZkZtSHJuOGNnOUtRXzJVSUZidUswcEhZeUtGMVVUTW90WEIxdWZIOXZwVEhfUEdZYTNJUGNqb0RqbnBKSkh3b0tHZjdiQ3hr?oc=5",
-   "published": "2026-09-23T07:00Z",
-   "source": "Google News: FMD in Uganda",
-   "source_kind": "news",
-   "publisher": "Nilepost",
-   "category": "advisory",
-   "districts": []
-  },
-  {
-   "id": "f4585527fa11",
-   "title": "Uganda celebrates world Rabies week 2026",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQlQtcFZTbUtaVjFvbDB3RHhrMmVfVHlIQWEtdE4tLWRBOWM2NkoxX3FibVFHZThBdTdxcEktdkdHeC1mX2hQbzNPbzdXczVPQ0k5UlhVZUpxdTZRcU9hMEs4Z2wtampuMTA5N0U3VDRLai1LM2htLXpoVmxUUWVWWkZrUQ?oc=5",
-   "published": "2026-09-23T07:00Z",
-   "source": "Google News: other animal diseases in Uganda",
-   "source_kind": "news",
-   "publisher": "Uganda Media Centre",
-   "category": "advisory",
-   "districts": []
-  },
-  {
-   "id": "ac2346e0ac00",
-   "title": "Health: Uganda announces new approach to eradicate rabies",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMjhaR29MNjYtVVhKTFBieXA2YXV1dXBUdTdUQ0h4d0VNdDB3MmMzVnZQNDVNdS14SExxRU4xZmVxRWNfQ0FNSjc5ZkFMeThuUlBUUUtobXZmNDU3Zm9jR3JYT1phcmFsQUVaNTJpN1BWTkJGZlZFdzF5ZHgwa3hvOTNjNThBZnlWUGM4bVdob3JHNDZ6aU9BTjlCMklMdDJsRi0xeW0yTDAtUQ?oc=5",
-   "published": "2026-09-23T07:00Z",
-   "source": "Google News: other animal diseases in Uganda",
-   "source_kind": "news",
-   "publisher": "NewVision.co.ug",
-   "category": "advisory",
-   "districts": []
-  },
-  {
-   "id": "2c7c1754a864",
-   "title": "Minister Warns Rabies Is a ‘Death Sentence’ as Uganda Targets 2030 Eradication",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOUlUVzNaLTA2MEkzdnVTb0ZNdjZlVUdCc2lSNHI3aXZfMllvdm1nODVmbUtqSVlLOE5vOF9jRGRua0hEeVRLTnlrS29ONzl3eS0xUDFRemdPRDFUU0ZmWDZmLUlKWEZKMGRQaG5VV1JQQjZoaU5ZRWJsSWVqYVZiRzV4MzFPbkM0OGVrUUdGR19ndklfMU4tQXY3QThUczc3ZTBRYUNEd19EUXZXUW1UZnFZWEJtQdIBvgFBVV95cUxPTFBTcGdsY3pOYWg3cUVFelk4Tzc5NE9YU3F3Q2YzTkx4RmVrcHEtcE9GODR5eEZhT3FoR0FEQmJzUElDYURtTkI2MDk1MFozamxBTG5VSUVKV2EyYnFIaVFDLTBSQy1HMk5PSmtjUU92MnVJT3loemNOR2ZadUxRSXJhOUFRTHF2QXkxdTY1RlZmc1RfRmNBelRMX2hjQ3VSM3M4NkNJWTVQNTBfenpSZDJrbTZidXNwNUE3RWZR?oc=5",
-   "published": "2026-09-23T07:00Z",
-   "source": "Google News: other animal diseases in Uganda",
-   "source_kind": "news",
-   "publisher": "Nilepost",
-   "category": "outbreak",
-   "districts": []
   },
   {
    "id": "2fb98baba932",
