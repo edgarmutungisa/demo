@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T10:24Z",
+ "generated_at": "2026-12-23T01:28Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -225,21 +225,21 @@
    "name": "Dairy Development Authority (dda.go.ug)",
    "url": "https://www.dda.go.ug/feed/",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "dda_s0",
    "name": "Dairy Development Authority (dda.go.ug), site search: milk",
    "url": "https://www.dda.go.ug/?s=milk&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "dda_s1",
    "name": "Dairy Development Authority (dda.go.ug), site search: dairy",
    "url": "https://www.dda.go.ug/?s=dairy&feed=rss2",
    "ok": false,
-   "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "nagrc",
@@ -293,47 +293,22 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 10,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-19"
+   "ok": false,
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 3,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 6,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-08-17"
+   "ok": false,
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 2,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 4,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2025-08-19",
-   "older_than_latest": 4
+   "ok": false,
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "id": "uwa",
@@ -399,17 +374,18 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 50,
+   "items_read": 53,
    "kept": 4,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 28,
-   "not_animal_health": 18,
+   "untrusted_publisher": 34,
+   "not_animal_health": 15,
    "duplicate": 0,
    "untrusted_names": [
+    "NewsGhana",
     "Farmers Review Africa",
-    "APAnews - Agence de Presse Africaine",
     "UG Diplomat",
+    "APAnews - Agence de Presse Africaine",
     "The Tanzania Times"
    ],
    "newest_seen": "2026-12-22"
@@ -450,29 +426,29 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 70,
+   "items_read": 73,
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 38,
-   "not_animal_health": 28,
+   "untrusted_publisher": 39,
+   "not_animal_health": 30,
    "duplicate": 4,
    "untrusted_names": [
+    "NewsGhana",
     "Farmers Review Africa",
+    "UG Diplomat",
     "Britannica",
     "The Eastleigh Voice",
     "https://streamlinefeed.co.ke/",
     "Pulse Nigeria",
-    "UG Diplomat",
     "Africa.com",
+    "open.kg",
     "Dairynews.today",
     "The Cattle Site",
     "뉴스1",
-    "Nature World News",
     "Think Global Health",
     "Food Business Middle East & Africa",
-    "World Vision",
-    "Uganda Broadcasting Corporation"
+    "World Vision"
    ],
    "newest_seen": "2026-12-22"
   },
