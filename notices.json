@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T10:44Z",
+ "generated_at": "2026-12-25T18:47Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -374,17 +374,16 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 45,
+   "items_read": 41,
    "kept": 5,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 22,
-   "not_animal_health": 17,
+   "untrusted_publisher": 19,
+   "not_animal_health": 16,
    "duplicate": 1,
    "untrusted_names": [
     "Oz Arab Media",
     "www.nampa.org",
-    "NewsGhana",
     "Farmers Review Africa",
     "UG Diplomat",
     "APAnews - Agence de Presse Africaine",
@@ -398,8 +397,8 @@
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 32,
-   "kept": 1,
+   "items_read": 31,
+   "kept": 0,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 22,
@@ -429,29 +428,29 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 70,
-   "kept": 0,
+   "items_read": 66,
+   "kept": 2,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 34,
-   "not_animal_health": 29,
-   "duplicate": 7,
+   "untrusted_publisher": 32,
+   "not_animal_health": 27,
+   "duplicate": 5,
    "untrusted_names": [
     "Oz Arab Media",
     "UG Diplomat",
     "ARYnews.tv",
     "CTV News",
-    "NewsGhana",
     "Farmers Review Africa",
     "Vet Times",
     "Africa.com",
     "Dawan Africa",
-    "Gavi, the Vaccine Alliance",
     "뉴스1",
     "Think Global Health",
     "Food Business Middle East & Africa",
     "World Vision",
-    "Uganda Broadcasting Corporation"
+    "The Eastleigh Voice",
+    "Uganda Broadcasting Corporation",
+    "Nature"
    ],
    "newest_seen": "2026-12-24"
   },
@@ -461,30 +460,17 @@
    "url": "https://allafrica.com/tools/headlines/rdf/uganda/headlines.rdf",
    "ok": true,
    "items_read": 30,
-   "kept": 1,
+   "kept": 0,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 28,
+   "not_animal_health": 29,
    "duplicate": 1,
    "untrusted_names": [],
    "newest_seen": "2026-12-24"
   }
  ],
  "notices": [
-  {
-   "id": "aa869053423d",
-   "title": "FMD Quarantine Leaves Ntungamo Sub-County With Shs4m in Livestock Revenue Against Shs70m Target",
-   "url": "https://allafrica.com/stories/202612240460.html",
-   "published": "2026-12-24T13:00Z",
-   "source": "allAfrica: Uganda",
-   "source_kind": "news",
-   "publisher": "allAfrica: Uganda",
-   "category": "quarantine",
-   "districts": [
-    "Ntungamo"
-   ]
-  },
   {
    "id": "45b792cddb31",
    "title": "Uganda, Egypt Break Ground On Local Foot and Mouth Disease Vaccine Factory",
@@ -508,6 +494,19 @@
    "districts": []
   },
   {
+   "id": "70bd04fceaf6",
+   "title": "FMD Quarantine Leaves Ntungamo Sub-county With Shs4m in Livestock Revenue Against Shs70m Target",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQmpSVFpyeXNpcWkzQlRnbWI1cmpKTFVWMm1XRFZzVkJKajlwMjV3a3hiaDJrZy1XTmV4WDVuOHhLLW1lT1lzbkxCdnVlcVhENkFoaGVfMkNNSzdJMldQX3J1WDNIOUVCSGIxd1F0M1VydWNMMXlJOEl3NmlQLUZiUFI2anJRUkF6c2VSVzEzalAtc3JtbUJGZ3JwMjBOUE1vLS05Q1pNWFhFb0x0YXhMRG1FanVIVmJiQlV1Q19jYUZ3SFRVT0ZTdkdB0gHSAUFVX3lxTFBHUGVvNllBRXgzdnJUeGpuZGpSUnpqSVE2cUI2Q2FyLUhwM0JBb19ENVcyN2prOS1pUzNqTmhGdGZzNHFRRDQyQ1hKUmxGRDhTT3ZOMzRZX0ZYM2hRbnVuNWlkWHhqd05ucmZ0dlVUTk9VWm1GU19PY2FCbTE4SGxlNVpnZWdGV3A3S3RrYlBaY2lqQzFGNmF0dnF1Y1FhWW81RG5vTDBOVVNqQl9McEhDcEUzVFo3QmRqS2ZXVUNwc05JT3NFTnl4Qks0Z292c2hkZw?oc=5",
+   "published": "2026-12-23T09:44Z",
+   "source": "Google News: livestock quarantines and vaccination in Uganda",
+   "source_kind": "news",
+   "publisher": "Nilepost",
+   "category": "quarantine",
+   "districts": [
+    "Ntungamo"
+   ]
+  },
+  {
    "id": "81f2fac34e06",
    "title": "Uganda Targets 89 Million FMD Vaccine Doses Annually as Nakyesasa Factory Breaks Ground",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY3Q5RUVidzhuWUVRY0NJb295bDJhTGIwREhUQXdMcl85YmdCTlJCWFJIdjh5dG1wQW1NaGdSb29YcTBHTUVKOGVnaG9oQ3h6aEJESEFuU1B0SGE5X1ktbENfd3dYdnRfbnVHWE83NWEtWlhLQXRZa3EzSTVxemZBN1R6bkhNVmwxNG8yNXhpRjlYR1I3T2JBQlk2ZlFBeDJFb3k0cUdUQlVlcWZSNHBTYmMtOUZkd1JuaUJFYkNkX05KVGZpTFV4bdIB0AFBVV95cUxOelAzRVNxQ3U4OUJoY0o2NnlNbzczUHdSRDRWa29NU2IyMDdJTlhhQk95WWpRcEtkT0duQmduV0lnVDhvQVNDUDF5bUN2bmZUNm82al9kWGQtOGpwcXhzSjVQQ2E0c180YVJ1elJuSjl1OW53a0EwMjRINkZWeU5fWGt4c050QUtIenVPdjVNMUc3OWJ2VDgwUmlaR2hsUVBDa1hrWEt6MW8xQ3hrUExlLXY0aTBsRWRfS1BfMHpnVUN1dzM5ZldkRlNBLVQtV3hh?oc=5",
@@ -523,7 +522,7 @@
    "title": "Three die as anthrax outbreak infects 13 in Lyantonde",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYk11dGxZdmFmbi1wWTVMeFJfcjlXZW5hSnhMZzE1bm5QM1pKbXZ4OGpqRmU0Q2xmYXc1MDRLYWJHOGNRSV9idHlLWEhPTkZIM3dxS0hiN1h0SU9PSXE3MHNVNlZkWnc5MlJTQWprWWlqbGNIZVVHd09CcUR1aFF0dGxXVDV1T2RzVTBKWTJ4ZkZLUWhDN2JxbUp4dzdlRS0xcVBJSjBQTHhWNElUZmc?oc=5",
    "published": "2026-12-18T03:46Z",
-   "source": "Google News: other animal diseases in Uganda",
+   "source": "Google News: livestock quarantines and vaccination in Uganda",
    "source_kind": "news",
    "publisher": "Daily Monitor",
    "category": "outbreak",
