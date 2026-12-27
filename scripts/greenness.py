@@ -245,7 +245,7 @@ def build(out_dir: Path, end: Optional[dt.date] = None, workers: int = 8, previo
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(one, tiles))
-    retry = [t for t, (_, res) in zip(tiles, results) if isinstance(res, str)]
+    retry = [t for t, (_, res) in zip(tiles, results, strict=True) if isinstance(res, str)]
     if retry:                                    # once more, one at a time (Earth Engine rate limits)
         print(f"{len(retry)} tiles failed, retrying; first error: {next(r for _, r in results if isinstance(r, str))}")
         again = {tile_key(*t): one(t) for t in retry}
