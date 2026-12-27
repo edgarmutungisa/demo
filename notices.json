@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T13:30Z",
+ "generated_at": "2026-12-27T19:52Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -86,17 +86,8 @@
    "id": "maaif_s0",
    "name": "MAAIF (agriculture.go.ug), site search: foot and mouth",
    "url": "https://www.agriculture.go.ug/?s=foot+and+mouth&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 0,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2022-04-25",
-   "older_than_latest": 10
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "maaif_s1",
@@ -299,11 +290,11 @@
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 82,
+   "not_animal_health": 83,
    "duplicate": 0,
    "untrusted_names": [],
    "newest_seen": "2026-12-23",
-   "older_than_latest": 13
+   "older_than_latest": 12
   },
   {
    "id": "uwa",
@@ -369,11 +360,11 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 46,
+   "items_read": 47,
    "kept": 5,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 26,
+   "untrusted_publisher": 27,
    "not_animal_health": 14,
    "duplicate": 1,
    "untrusted_names": [
@@ -422,15 +413,14 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 60,
+   "items_read": 61,
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 27,
-   "not_animal_health": 27,
+   "untrusted_publisher": 29,
+   "not_animal_health": 26,
    "duplicate": 6,
    "untrusted_names": [
-    "People Daily",
     "UG Diplomat",
     "ARYnews.tv",
     "CTV News",
@@ -444,9 +434,10 @@
     "Food Business Middle East & Africa",
     "World Vision",
     "The Eastleigh Voice",
-    "Uganda Broadcasting Corporation"
+    "Uganda Broadcasting Corporation",
+    "BBC"
    ],
-   "newest_seen": "2026-12-27"
+   "newest_seen": "2026-12-24"
   },
   {
    "id": "allafrica",
