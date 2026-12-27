@@ -239,13 +239,21 @@ def build(out_dir: Path, end: Optional[dt.date] = None, workers: int = 8, previo
         try:
             tile = fetch_tile(img, *t)
             (out_dir / f"{tile['key']}.json").write_text(json.dumps(tile, separators=(",", ":")), encoding="utf-8")
-            return tile["key"], sum(v >= 0 for v in tile["ndvi"])
+            return tile["key"], sum(v >= 0 for v in tile_values(tile))
         except Exception as exc:  # one failed tile must not lose the others
-            return tile_key(*t), f"error: {exc}"
+            return tile_key(*t), f"error: {type(exc).__name__}: {exc}"
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for key, res in pool.map(one, tiles):
-            (failed if isinstance(res, str) else done).append((key, res))
+        results = list(pool.map(one, tiles))
+    retry = [t for t, (_, res) in zip(tiles, results) if isinstance(res, str)]
+    if retry:                                    # once more, one at a time (Earth Engine rate limits)
+        print(f"{len(retry)} tiles failed, retrying; first error: {next(r for _, r in results if isinstance(r, str))}")
+        again = {tile_key(*t): one(t) for t in retry}
+        results = [again.get(k, (k, r)) for k, r in results]
+    for key, res in results:
+        (failed if isinstance(res, str) else done).append((key, res))
+    if not done:                                 # never publish an empty map over a working one
+        raise RuntimeError(f"all {len(tiles)} tiles failed; first error: {failed[0][1]}")
     index = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
              "window": [(end - dt.timedelta(days=WINDOW_DAYS)).isoformat(), end.isoformat()],
              "latest_image": latest_day,
