@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:57Z",
+ "generated_at": "2026-12-27T13:00Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -193,34 +193,6 @@
    "newest_seen": "2026-12-17"
   },
   {
-   "id": "moh_s0",
-   "name": "Ministry of Health (health.go.ug), site search: anthrax",
-   "url": "https://health.go.ug/?s=anthrax&feed=rss2",
-   "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
-  },
-  {
-   "id": "moh_s1",
-   "name": "Ministry of Health (health.go.ug), site search: rabies",
-   "url": "https://health.go.ug/?s=rabies&feed=rss2",
-   "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
-  },
-  {
-   "id": "moh_s2",
-   "name": "Ministry of Health (health.go.ug), site search: rift valley fever",
-   "url": "https://health.go.ug/?s=rift+valley+fever&feed=rss2",
-   "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
-  },
-  {
-   "id": "moh_s3",
-   "name": "Ministry of Health (health.go.ug), site search: zoonotic",
-   "url": "https://health.go.ug/?s=zoonotic&feed=rss2",
-   "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 24, column 68"
-  },
-  {
    "id": "dda",
    "name": "Dairy Development Authority (dda.go.ug)",
    "url": "https://www.dda.go.ug/feed/",
@@ -323,14 +295,15 @@
    "url": "https://news.google.com/rss/search?q=site%3Anaro.go.ug&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
    "items_read": 100,
-   "kept": 4,
+   "kept": 5,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 96,
+   "not_animal_health": 83,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-19"
+   "newest_seen": "2026-12-23",
+   "older_than_latest": 12
   },
   {
    "id": "uwa",
@@ -710,6 +683,18 @@
    "districts": []
   },
   {
+   "id": "e86e0c885256",
+   "title": "Evaluation of effectiveness and safety of Subolesin anti-tick vaccine in Ugandan multi-site field trial",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeVRlYkFfSGc4M3VKOUJ5ZHFrYXZmaWlwZ3Z4YzVHYWIxNk1JYkt3anhfQzhVV3k0SkduOGNUVjZSVjAxQnR6eWY3UHVScEltQTlMZDdDRXJWUDdNQXBPWjBQNVNxNlpvQWhURVY0T1VFQVIyTWpkUm9YZ0M4Q1lLTHlJQ211VUU?oc=5",
+   "published": "2026-04-13T07:00Z",
+   "source": "NARO (naro.go.ug), via Google News",
+   "source_kind": "official",
+   "publisher": "NARO",
+   "body": "NARO",
+   "category": "advisory",
+   "districts": []
+  },
+  {
    "id": "34b88d595b7e",
    "title": "World Bank regional director hails Uganda’s Anti-Tick vaccine breakthrough",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeUdEOVF2MUs3VHZXUVpwVVVSUlB5aDg3X2FiVzRzd2lKMjNYTUFvTEQtMGZKX29NX2pNVVFDbi1JUWQzUkxuUVlISWhGOXE2dW1WN0dfSFY1VG53aWRMQUl3TU1WcHR4OS1sLXVNaUZJeUZNdnlyXzY5ZF9JVGNyWjJFeW9zMXcwX1FiUjJjVjIzZjVBcElsR2FRZFd1SU0?oc=5",
@@ -746,18 +731,6 @@
    "districts": [
     "Ibanda"
    ]
-  },
-  {
-   "id": "bc1aff117ad6",
-   "title": "NARO Receives Jianzhou Big Ear Goats from China for Research and Breeding",
-   "url": "https://news.naro.go.ug/2025/09/26/naro-receives-jianzhou-big-ear-goats-from-china-for-research-and-breeding/#new_tab",
-   "published": "2025-09-26T07:23Z",
-   "source": "NARO (naro.go.ug), site search: livestock",
-   "source_kind": "official",
-   "publisher": "NARO",
-   "body": "NARO",
-   "category": "livestock",
-   "districts": []
   },
   {
    "id": "7efea1c6cd50",
