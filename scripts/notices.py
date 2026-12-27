@@ -45,8 +45,9 @@ def _gnews(q: str) -> str:
 OFFICIAL_BODIES: List[Dict] = [
     {"id": "maaif", "body": "MAAIF", "site": "https://www.agriculture.go.ug", "pages": 4,
      "search": ["foot and mouth", "livestock", "cattle", "vaccination", "quarantine", "animal disease"]},
-    {"id": "moh", "body": "Ministry of Health", "site": "https://health.go.ug", "pages": 1,
-     "search": ["anthrax", "rabies", "rift valley fever", "zoonotic"]},
+    # The ministry's site-search links do not return a feed (even repaired, nothing can be read);
+    # its main feed gives its latest posts.
+    {"id": "moh", "body": "Ministry of Health", "site": "https://health.go.ug", "pages": 1, "search": []},
     # The DDA site does not answer from the job's servers (it times out), so its posts are also
     # looked up through Google News ("via_news").
     {"id": "dda", "body": "Dairy Development Authority", "site": "https://www.dda.go.ug", "pages": 1, "search": ["milk", "dairy"],
