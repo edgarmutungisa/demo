@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:51Z",
+ "generated_at": "2026-12-27T12:57Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -7,8 +7,16 @@
    "id": "maaif",
    "name": "MAAIF (agriculture.go.ug)",
    "url": "https://www.agriculture.go.ug/feed/",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items_read": 10,
+   "kept": 1,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 9,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-01-12"
   },
   {
    "id": "maaif_p2",
@@ -46,8 +54,17 @@
    "id": "maaif_p4",
    "name": "MAAIF (agriculture.go.ug), older posts page 4",
    "url": "https://www.agriculture.go.ug/feed/?paged=4",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 0,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2021-10-01",
+   "older_than_latest": 10
   },
   {
    "id": "maaif_p5",
@@ -87,12 +104,12 @@
    "url": "https://www.agriculture.go.ug/?s=livestock&feed=rss2",
    "ok": true,
    "items_read": 10,
-   "kept": 1,
+   "kept": 0,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
    "not_animal_health": 9,
-   "duplicate": 0,
+   "duplicate": 1,
    "untrusted_names": [],
    "newest_seen": "2026-04-09"
   },
@@ -225,6 +242,13 @@
    "error": "URLError: <urlopen error timed out>"
   },
   {
+   "id": "dda_news",
+   "name": "Dairy Development Authority (dda.go.ug), via Google News",
+   "url": "https://news.google.com/rss/search?q=site%3Adda.go.ug&hl=en-UG&gl=UG&ceid=UG%3Aen",
+   "ok": true,
+   "items_read": 0
+  },
+  {
    "id": "nagrc",
    "name": "NAGRC&DB (nagrc.go.ug)",
    "url": "https://www.nagrc.go.ug/feed/",
@@ -277,21 +301,36 @@
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
    "ok": false,
-   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
    "ok": false,
-   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
    "ok": false,
-   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "naro_news",
+   "name": "NARO (naro.go.ug), via Google News",
+   "url": "https://news.google.com/rss/search?q=site%3Anaro.go.ug&hl=en-UG&gl=UG&ceid=UG%3Aen",
+   "ok": true,
+   "items_read": 100,
+   "kept": 4,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 96,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-12-19"
   },
   {
    "id": "uwa",
@@ -361,8 +400,8 @@
    "kept": 5,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 25,
-   "not_animal_health": 15,
+   "untrusted_publisher": 26,
+   "not_animal_health": 14,
    "duplicate": 1,
    "untrusted_names": [
     "Oz Arab Media",
@@ -440,11 +479,32 @@
    "id": "allafrica",
    "name": "allAfrica: Uganda",
    "url": "https://allafrica.com/tools/headlines/rdf/uganda/headlines.rdf",
-   "ok": false,
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "items_read": 30,
+   "kept": 1,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 28,
+   "duplicate": 1,
+   "untrusted_names": [],
+   "newest_seen": "2026-12-24"
   }
  ],
  "notices": [
+  {
+   "id": "aa869053423d",
+   "title": "FMD Quarantine Leaves Ntungamo Sub-County With Shs4m in Livestock Revenue Against Shs70m Target",
+   "url": "https://allafrica.com/stories/202612240460.html",
+   "published": "2026-12-24T13:00Z",
+   "source": "allAfrica: Uganda",
+   "source_kind": "news",
+   "publisher": "allAfrica: Uganda",
+   "category": "quarantine",
+   "districts": [
+    "Ntungamo"
+   ]
+  },
   {
    "id": "45b792cddb31",
    "title": "Uganda, Egypt Break Ground On Local Foot and Mouth Disease Vaccine Factory",
@@ -476,6 +536,18 @@
    "source_kind": "news",
    "publisher": "Nilepost",
    "category": "advisory",
+   "districts": []
+  },
+  {
+   "id": "4272d21eea79",
+   "title": "NARO Management Commends NaSARRI’s Progress in Agricultural Research and Crop Breeding",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeFFBbzN2NXppRmsxb3NhYVNpMG0tcDJtRHZnbEpPM2poelVCcVZWdW9uZGNUZlRISC1LZzR6azlaV2FEMzY3LTZ1WlBLNWZzS21CWHR3RDkxVXVqZ2NwZDc1TklNdTdMaWV5WXg4SkNWdnVZZnJoTHZOWVVQODFDTTBrcHgxNFRkWFM1YTJNdy1KYUdtcHcySEo1RXRFRlBJMlBUbGtHVHRDbVM5ZGtj?oc=5",
+   "published": "2026-12-18T09:58Z",
+   "source": "NARO (naro.go.ug), via Google News",
+   "source_kind": "official",
+   "publisher": "NARO",
+   "body": "NARO",
+   "category": "livestock",
    "districts": []
   },
   {
@@ -614,11 +686,11 @@
    "districts": []
   },
   {
-   "id": "e6314d6b1302",
+   "id": "8828011b0a71",
    "title": "NARO, Chinese University Partner on Livestock Research",
-   "url": "https://news.naro.go.ug/naro-chinese-university-partner-on-livestock-research/#new_tab",
-   "published": "2026-07-22T11:25Z",
-   "source": "NARO (naro.go.ug), site search: livestock",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVk5YjdQVEg3WVR1RWI4dmZxSTlLRVpUNEMtM1lWZ2x4ZWJNMTUtMVR6eDVuT3cxN2szMmYwNDUwN3B4ZVhjeURmOVRrUnB2SHR4bW5qMFhQOF8tcXBldU9FNnp5LWRGbmxibnJIV1VfaFBvSWEtNVIxRXF0bkI0YWNjYlc?oc=5",
+   "published": "2026-07-22T07:00Z",
+   "source": "NARO (naro.go.ug), via Google News",
    "source_kind": "official",
    "publisher": "NARO",
    "body": "NARO",
@@ -638,6 +710,18 @@
    "districts": []
   },
   {
+   "id": "34b88d595b7e",
+   "title": "World Bank regional director hails Uganda’s Anti-Tick vaccine breakthrough",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeUdEOVF2MUs3VHZXUVpwVVVSUlB5aDg3X2FiVzRzd2lKMjNYTUFvTEQtMGZKX29NX2pNVVFDbi1JUWQzUkxuUVlISWhGOXE2dW1WN0dfSFY1VG53aWRMQUl3TU1WcHR4OS1sLXVNaUZJeUZNdnlyXzY5ZF9JVGNyWjJFeW9zMXcwX1FiUjJjVjIzZjVBcElsR2FRZFd1SU0?oc=5",
+   "published": "2025-11-24T08:00Z",
+   "source": "NARO (naro.go.ug), via Google News",
+   "source_kind": "official",
+   "publisher": "NARO",
+   "body": "NARO",
+   "category": "advisory",
+   "districts": []
+  },
+  {
    "id": "98096305734b",
    "title": "Guidelines for provision of Artificial Insemination (AI) services in dairy and beef cattle under UCSATP E-voucher system",
    "url": "https://www.agriculture.go.ug/sdm_downloads/guidelines-ai-services/?utm_source=rss&utm_medium=rss&utm_campaign=guidelines-ai-services",
@@ -654,7 +738,7 @@
    "title": "MAAIF Activates Emergency Response Measures to Isolated Suspected Anthrax Outbreak in Rwambu Parish of Ibanda District",
    "url": "https://www.agriculture.go.ug/2025/10/20/maaif-activates-emergency-response-measures-to-isolated-suspected-anthrax-outbreak-in-rwambu-parish-of-ibanda-district/?utm_source=rss&utm_medium=rss&utm_campaign=maaif-activates-emergency-response-measures-to-isolated-suspected-anthrax-outbreak-in-rwambu-parish-of-ibanda-district",
    "published": "2025-10-20T13:15Z",
-   "source": "MAAIF (agriculture.go.ug), site search: livestock",
+   "source": "MAAIF (agriculture.go.ug)",
    "source_kind": "official",
    "publisher": "MAAIF",
    "body": "MAAIF",
@@ -708,30 +792,6 @@
    "source_kind": "official",
    "publisher": "MAAIF",
    "body": "MAAIF",
-   "category": "livestock",
-   "districts": []
-  },
-  {
-   "id": "5e6390c48405",
-   "title": "Developing a dual vaccine for Lumpy Skin Disease and Foot-and-Mouth Disease",
-   "url": "https://naro.go.ug/developing-a-dual-vaccine-for-lumpy-skin-disease-and-foot-and-mouth-disease/",
-   "published": "2024-05-15T06:26Z",
-   "source": "NARO (naro.go.ug), site search: cattle",
-   "source_kind": "official",
-   "publisher": "NARO",
-   "body": "NARO",
-   "category": "advisory",
-   "districts": []
-  },
-  {
-   "id": "c923e7aac95e",
-   "title": "NaLIRRI constructs a modern heifer barn for improved welfare of On-Station Herd",
-   "url": "https://naro.go.ug/modern-heifer-barn/",
-   "published": "2024-05-08T10:26Z",
-   "source": "NARO (naro.go.ug), site search: cattle",
-   "source_kind": "official",
-   "publisher": "NARO",
-   "body": "NARO",
    "category": "livestock",
    "districts": []
   }
