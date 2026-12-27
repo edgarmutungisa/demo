@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:44Z",
+ "generated_at": "2026-12-27T12:51Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -7,16 +7,8 @@
    "id": "maaif",
    "name": "MAAIF (agriculture.go.ug)",
    "url": "https://www.agriculture.go.ug/feed/",
-   "ok": true,
-   "items_read": 10,
-   "kept": 1,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 9,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-01-12"
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "maaif_p2",
@@ -54,17 +46,8 @@
    "id": "maaif_p4",
    "name": "MAAIF (agriculture.go.ug), older posts page 4",
    "url": "https://www.agriculture.go.ug/feed/?paged=4",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 0,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2021-10-01",
-   "older_than_latest": 10
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "maaif_p5",
@@ -104,12 +87,12 @@
    "url": "https://www.agriculture.go.ug/?s=livestock&feed=rss2",
    "ok": true,
    "items_read": 10,
-   "kept": 0,
+   "kept": 1,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
    "not_animal_health": 9,
-   "duplicate": 1,
+   "duplicate": 0,
    "untrusted_names": [],
    "newest_seen": "2026-04-09"
   },
@@ -294,21 +277,21 @@
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
    "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
    "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
    "ok": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "error": "HTTPError: HTTP Error 415: Unsupported Media Type"
   },
   {
    "id": "uwa",
@@ -457,32 +440,11 @@
    "id": "allafrica",
    "name": "allAfrica: Uganda",
    "url": "https://allafrica.com/tools/headlines/rdf/uganda/headlines.rdf",
-   "ok": true,
-   "items_read": 30,
-   "kept": 1,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 28,
-   "duplicate": 1,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-24"
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   }
  ],
  "notices": [
-  {
-   "id": "aa869053423d",
-   "title": "FMD Quarantine Leaves Ntungamo Sub-County With Shs4m in Livestock Revenue Against Shs70m Target",
-   "url": "https://allafrica.com/stories/202612240460.html",
-   "published": "2026-12-24T13:00Z",
-   "source": "allAfrica: Uganda",
-   "source_kind": "news",
-   "publisher": "allAfrica: Uganda",
-   "category": "quarantine",
-   "districts": [
-    "Ntungamo"
-   ]
-  },
   {
    "id": "45b792cddb31",
    "title": "Uganda, Egypt Break Ground On Local Foot and Mouth Disease Vaccine Factory",
@@ -692,7 +654,7 @@
    "title": "MAAIF Activates Emergency Response Measures to Isolated Suspected Anthrax Outbreak in Rwambu Parish of Ibanda District",
    "url": "https://www.agriculture.go.ug/2025/10/20/maaif-activates-emergency-response-measures-to-isolated-suspected-anthrax-outbreak-in-rwambu-parish-of-ibanda-district/?utm_source=rss&utm_medium=rss&utm_campaign=maaif-activates-emergency-response-measures-to-isolated-suspected-anthrax-outbreak-in-rwambu-parish-of-ibanda-district",
    "published": "2025-10-20T13:15Z",
-   "source": "MAAIF (agriculture.go.ug)",
+   "source": "MAAIF (agriculture.go.ug), site search: livestock",
    "source_kind": "official",
    "publisher": "MAAIF",
    "body": "MAAIF",
