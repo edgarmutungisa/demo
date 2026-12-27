@@ -29,6 +29,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -46,10 +47,16 @@ OFFICIAL_BODIES: List[Dict] = [
      "search": ["foot and mouth", "livestock", "cattle", "vaccination", "quarantine", "animal disease"]},
     {"id": "moh", "body": "Ministry of Health", "site": "https://health.go.ug", "pages": 1,
      "search": ["anthrax", "rabies", "rift valley fever", "zoonotic"]},
-    {"id": "dda", "body": "Dairy Development Authority", "site": "https://www.dda.go.ug", "pages": 1, "search": ["milk", "dairy"]},
+    # The DDA site does not answer from the job's servers (it times out), so its posts are also
+    # looked up through Google News ("via_news").
+    {"id": "dda", "body": "Dairy Development Authority", "site": "https://www.dda.go.ug", "pages": 1, "search": ["milk", "dairy"],
+     "via_news": True},
     {"id": "nagrc", "body": "NAGRC&DB", "site": "https://www.nagrc.go.ug", "pages": 1, "search": ["cattle", "insemination"]},
     # The National Drug Authority's site refuses automated requests (HTTP 403), so it is not read.
-    {"id": "naro", "body": "NARO", "site": "https://www.naro.go.ug", "pages": 1, "search": ["livestock", "cattle"]},
+    # NARO's server has refused the feed request (HTTP 415); fetch() retries with plainer headers,
+    # and its posts are also looked up through Google News.
+    {"id": "naro", "body": "NARO", "site": "https://www.naro.go.ug", "pages": 1, "search": ["livestock", "cattle"],
+     "via_news": True},
     {"id": "uwa", "body": "Uganda Wildlife Authority", "site": "https://www.ugandawildlife.org", "pages": 1,
      "search": ["livestock", "cattle", "anthrax"]},
     # The Media Centre's search feed returns malformed XML, so only its main feed is read.
@@ -68,6 +75,10 @@ def _official_sources() -> List[Dict[str, str]]:
         out += [{**base, "id": f"{b['id']}_s{i}", "name": f"{b['body']} ({host}), site search: {q}",
                  "url": b["site"] + "/?" + urllib.parse.urlencode({"s": q, "feed": "rss2"})}
                 for i, q in enumerate(b["search"])]
+        if b.get("via_news"):
+            out.append({**base, "id": f"{b['id']}_news", "name": f"{b['body']} ({host}), via Google News",
+                        "url": "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+                            {"q": f"site:{host}", "hl": "en-UG", "gl": "UG", "ceid": "UG:en"})})
     return out
 
 
@@ -162,9 +173,53 @@ def _parse_date(s: str) -> Optional[dt.datetime]:
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+_BARE_AMP = re.compile(r"&(?!#\d+;|#x[0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)")
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_XML_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
+
+
+def _repair_xml(xml_text: str) -> str:
+    """Fix what breaks some government sites' feeds: text before the XML, control characters,
+    bare ampersands and HTML-only entities such as &nbsp; or &rsquo;."""
+    start = min((i for i in (xml_text.find("<?xml"), xml_text.find("<rss"), xml_text.find("<feed"), xml_text.find("<rdf"))
+                 if i >= 0), default=0)
+    t = _CTRL.sub("", xml_text[start:])
+    t = _BARE_AMP.sub("&amp;", t)
+
+    def ent(m):
+        name = m.group(1)
+        if name in _XML_ENTITIES:
+            return m.group(0)
+        ch = html.unescape(f"&{name};")
+        return f"&#{ord(ch)};" if len(ch) == 1 else "&amp;" + name + ";"
+    return re.sub(r"&([A-Za-z][A-Za-z0-9]*);", ent, t)
+
+
+def _items_by_pattern(xml_text: str) -> List[ET.Element]:
+    """Last resort for a feed that is still not valid XML: read each <item> on its own."""
+    out = []
+    for block in re.findall(r"<item\b.*?</item>", xml_text, flags=re.S | re.I):
+        try:
+            out.append(ET.fromstring(_repair_xml(block)))
+        except ET.ParseError:
+            continue
+    return out
+
+
 def parse_feed(xml_text: str) -> List[dict]:
-    """RSS 2.0, RSS 1.0 (RDF) or Atom -> [{title, link, published, summary}]."""
-    root = ET.fromstring(xml_text)
+    """RSS 2.0, RSS 1.0 (RDF) or Atom -> [{title, link, published, summary}].
+    Malformed feeds are repaired where possible; items that still cannot be read are skipped."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        try:
+            root = ET.fromstring(_repair_xml(xml_text))
+        except ET.ParseError:
+            items_found = _items_by_pattern(xml_text)
+            if not items_found:
+                raise
+            root = ET.Element("rss")
+            root.extend(items_found)
     items: List[dict] = []
     for el in root.iter():
         tag = el.tag.split("}")[-1]
@@ -322,13 +377,31 @@ def build_notices(feeds: Dict[str, str], now: Optional[dt.datetime] = None, stat
     return sorted(official_items + news, key=lambda n: n["published"], reverse=True)
 
 
-def fetch(url: str, timeout: int = 45, attempts: int = 2) -> str:
-    """Fetch a feed, trying once more after a pause if the site is slow or fails."""
-    req = urllib.request.Request(url, headers={"User-Agent": _UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+_HEADERS = [
+    {"User-Agent": _UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"},
+    # Some servers refuse the request above (HTTP 406 or 415); the second try asks plainly, still naming the job.
+    {"User-Agent": "Mozilla/5.0 (compatible; " + _UA + ")", "Accept": "*/*"},
+]
+
+
+def fetch(url: str, timeout: int = 45, attempts: int = 2, opener=urllib.request.urlopen) -> str:
+    """Fetch a feed, trying once more after a pause if the site is slow or fails (with plainer
+    headers if it refused the first request's headers)."""
+    headers = _HEADERS[0]
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            req = urllib.request.Request(url, headers=headers)
+            with opener(req, timeout=timeout) as r:
                 return r.read().decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            if exc.code in (400, 403, 404, 406, 415) and headers is _HEADERS[0]:
+                headers = _HEADERS[1]
+                if attempt == attempts - 1:
+                    attempts += 1      # one extra try with the plainer headers
+                continue
+            if attempt == attempts - 1:
+                raise
+            time.sleep(5)
         except Exception:
             if attempt == attempts - 1:
                 raise
