@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T13:00Z",
+ "generated_at": "2026-12-27T13:30Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -299,11 +299,11 @@
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 83,
+   "not_animal_health": 82,
    "duplicate": 0,
    "untrusted_names": [],
    "newest_seen": "2026-12-23",
-   "older_than_latest": 12
+   "older_than_latest": 13
   },
   {
    "id": "uwa",
@@ -454,30 +454,17 @@
    "url": "https://allafrica.com/tools/headlines/rdf/uganda/headlines.rdf",
    "ok": true,
    "items_read": 30,
-   "kept": 1,
+   "kept": 0,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 28,
+   "not_animal_health": 29,
    "duplicate": 1,
    "untrusted_names": [],
    "newest_seen": "2026-12-24"
   }
  ],
  "notices": [
-  {
-   "id": "aa869053423d",
-   "title": "FMD Quarantine Leaves Ntungamo Sub-County With Shs4m in Livestock Revenue Against Shs70m Target",
-   "url": "https://allafrica.com/stories/202612240460.html",
-   "published": "2026-12-24T13:00Z",
-   "source": "allAfrica: Uganda",
-   "source_kind": "news",
-   "publisher": "allAfrica: Uganda",
-   "category": "quarantine",
-   "districts": [
-    "Ntungamo"
-   ]
-  },
   {
    "id": "45b792cddb31",
    "title": "Uganda, Egypt Break Ground On Local Foot and Mouth Disease Vaccine Factory",
