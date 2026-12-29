@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T22:37Z",
+ "generated_at": "2026-12-29T17:22Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -102,16 +102,8 @@
    "id": "maaif_s1",
    "name": "MAAIF (agriculture.go.ug), site search: livestock",
    "url": "https://www.agriculture.go.ug/?s=livestock&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 9,
-   "duplicate": 1,
-   "untrusted_names": [],
-   "newest_seen": "2026-04-09"
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "maaif_s2",
@@ -272,16 +264,8 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 10,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-19"
+   "ok": false,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "id": "naro_s0",
@@ -293,11 +277,11 @@
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 4,
+   "not_animal_health": 5,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-08-17",
-   "older_than_latest": 3
+   "newest_seen": "2026-12-29",
+   "older_than_latest": 2
   },
   {
    "id": "naro_s1",
@@ -325,11 +309,11 @@
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 62,
+   "not_animal_health": 63,
    "duplicate": 1,
    "untrusted_names": [],
-   "newest_seen": "2026-12-19",
-   "older_than_latest": 34
+   "newest_seen": "2026-12-29",
+   "older_than_latest": 33
   },
   {
    "id": "uwa",
@@ -395,8 +379,8 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 48,
-   "kept": 5,
+   "items_read": 47,
+   "kept": 4,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 25,
@@ -417,29 +401,29 @@
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 30,
-   "kept": 0,
+   "items_read": 28,
+   "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 22,
-   "not_animal_health": 8,
+   "untrusted_publisher": 20,
+   "not_animal_health": 7,
    "duplicate": 0,
    "untrusted_names": [
     "Tempo.co English",
     "Bloomberg.com",
+    "Bloomberg",
     "Centers for Disease Control and Prevention | CDC (.gov)",
-    "Vet Times",
     "Atlas Global de Riesgo",
     "thecitizen.co.tz",
     "Al Jazeera",
     "TRT Afrika",
     "Ветеринария и жизнь",
-    "The Eastleigh Voice",
     "Food and Agriculture Organization",
     "Business Daily",
     "ethiopiatoday.net",
     "Addis Standard",
-    "PreventionWeb.net"
+    "PreventionWeb.net",
+    "PLOS"
    ],
    "newest_seen": "2026-12-23"
   },
@@ -456,12 +440,12 @@
    "not_animal_health": 25,
    "duplicate": 5,
    "untrusted_names": [
+    "NICD",
+    "Hiiraan Online",
     "UG Diplomat",
     "ARYnews.tv",
-    "CTV News",
     "Bloomberg.com",
     "Farmers Review Africa",
-    "Vet Times",
     "Africa.com",
     "Dairynews.today",
     "Dawan Africa",
@@ -487,7 +471,7 @@
    "not_animal_health": 29,
    "duplicate": 1,
    "untrusted_names": [],
-   "newest_seen": "2026-12-28"
+   "newest_seen": "2026-12-29"
   }
  ],
  "notices": [
@@ -537,16 +521,16 @@
    "districts": []
   },
   {
-   "id": "16517f3d70b5",
-   "title": "FMD outbreak threatens Christmas livestock trade in Kiruhura",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUXpzX0kzY0w0My1JMHlZTGhGeThkT2VwQVlxY0lXLVp6VUdUdzNnVGhuVEtoc2JGckhtZjlMZHFVRUk5NldYbUNsWWRUcUU2cGRvN1hHRkhESnNBX0E1TGlIU2NNalZWMmttXzBXd2hpejlodXJqa3ZUNTVUR3VhVU15YkJPQ0hXQURVeEJiRTFjSmVBSDQ1blZ6Sjg0cjZVMGMwdUk0XzZtTE82THE1SGd6d2JwMlU?oc=5",
-   "published": "2026-12-15T08:00Z",
-   "source": "Google News: FMD in Uganda",
+   "id": "8ed0bcb5fb9b",
+   "title": "Three die as anthrax outbreak infects 13 in Lyantonde",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYk11dGxZdmFmbi1wWTVMeFJfcjlXZW5hSnhMZzE1bm5QM1pKbXZ4OGpqRmU0Q2xmYXc1MDRLYWJHOGNRSV9idHlLWEhPTkZIM3dxS0hiN1h0SU9PSXE3MHNVNlZkWnc5MlJTQWprWWlqbGNIZVVHd09CcUR1aFF0dGxXVDV1T2RzVTBKWTJ4ZkZLUWhDN2JxbUp4dzdlRS0xcVBJSjBQTHhWNElUZmc?oc=5",
+   "published": "2026-12-18T03:46Z",
+   "source": "Google News: other animal diseases in Uganda",
    "source_kind": "news",
    "publisher": "Daily Monitor",
    "category": "outbreak",
    "districts": [
-    "Kiruhura"
+    "Lyantonde"
    ]
   },
   {
