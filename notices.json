@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:43Z",
+ "generated_at": "2026-12-31T17:18Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -272,48 +272,22 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 10,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-30"
+   "ok": false,
+   "error": "ParseError: mismatched tag: line 93, column 2"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 2,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 5,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2026-12-29",
-   "older_than_latest": 2
+   "ok": false,
+   "error": "ParseError: mismatched tag: line 93, column 2"
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 0,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 0,
-   "duplicate": 0,
-   "untrusted_names": [],
-   "newest_seen": "2025-08-19",
-   "older_than_latest": 10
+   "ok": false,
+   "error": "ParseError: mismatched tag: line 93, column 2"
   },
   {
    "id": "naro_news",
@@ -321,15 +295,15 @@
    "url": "https://news.google.com/rss/search?q=site%3Anaro.go.ug&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
    "items_read": 100,
-   "kept": 3,
+   "kept": 5,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 61,
-   "duplicate": 1,
+   "not_animal_health": 82,
+   "duplicate": 0,
    "untrusted_names": [],
    "newest_seen": "2026-12-29",
-   "older_than_latest": 35
+   "older_than_latest": 13
   },
   {
    "id": "uwa",
@@ -399,15 +373,18 @@
    "kept": 5,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 19,
-   "not_animal_health": 21,
+   "untrusted_publisher": 18,
+   "not_animal_health": 22,
    "duplicate": 1,
    "untrusted_names": [
     "UG Diplomat",
     "Oz Arab Media",
     "www.nampa.org",
     "Farmers Review Africa",
-    "The Tanzania Times"
+    "ABNA English",
+    "The Tanzania Times",
+    "The Namibian",
+    "ReliefWeb"
    ],
    "newest_seen": "2026-12-30"
   },
@@ -416,12 +393,12 @@
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 27,
+   "items_read": 26,
    "kept": 1,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 19,
-   "not_animal_health": 7,
+   "not_animal_health": 6,
    "duplicate": 0,
    "untrusted_names": [
     "Bioengineer.org",
@@ -433,12 +410,12 @@
     "Al Jazeera",
     "TRT Afrika",
     "Ветеринария и жизнь",
+    "The Eastleigh Voice",
     "Food and Agriculture Organization",
     "Business Daily",
     "ethiopiatoday.net",
     "Addis Standard",
-    "PreventionWeb.net",
-    "PLOS"
+    "PreventionWeb.net"
    ],
    "newest_seen": "2026-12-29"
   },
@@ -447,11 +424,11 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 59,
+   "items_read": 62,
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 26,
+   "untrusted_publisher": 29,
    "not_animal_health": 27,
    "duplicate": 6,
    "untrusted_names": [
@@ -463,13 +440,13 @@
     "Watchdog Uganda",
     "Africa.com",
     "Dawan Africa",
-    "CTV News",
     "Think Global Health",
     "Food Business Middle East & Africa",
     "World Vision",
     "The Eastleigh Voice",
-    "Uganda Broadcasting Corporation",
-    "Instagram"
+    "DongA Science",
+    "Instagram",
+    "BBC"
    ],
    "newest_seen": "2026-12-30"
   },
@@ -486,7 +463,7 @@
    "not_animal_health": 30,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-30"
+   "newest_seen": "2026-12-31"
   }
  ],
  "notices": [
@@ -671,11 +648,11 @@
    "districts": []
   },
   {
-   "id": "e6314d6b1302",
+   "id": "8828011b0a71",
    "title": "NARO, Chinese University Partner on Livestock Research",
-   "url": "https://news.naro.go.ug/naro-chinese-university-partner-on-livestock-research/#new_tab",
-   "published": "2026-07-22T11:25Z",
-   "source": "NARO (naro.go.ug), site search: livestock",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVk5YjdQVEg3WVR1RWI4dmZxSTlLRVpUNEMtM1lWZ2x4ZWJNMTUtMVR6eDVuT3cxN2szMmYwNDUwN3B4ZVhjeURmOVRrUnB2SHR4bW5qMFhQOF8tcXBldU9FNnp5LWRGbmxibnJIV1VfaFBvSWEtNVIxRXF0bkI0YWNjYlc?oc=5",
+   "published": "2026-07-22T07:00Z",
+   "source": "NARO (naro.go.ug), via Google News",
    "source_kind": "official",
    "publisher": "NARO",
    "body": "NARO",
