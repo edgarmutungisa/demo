@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T17:18Z",
+ "generated_at": "2026-12-31T23:42Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -272,22 +272,48 @@
    "id": "naro",
    "name": "NARO (naro.go.ug)",
    "url": "https://www.naro.go.ug/feed/",
-   "ok": false,
-   "error": "ParseError: mismatched tag: line 93, column 2"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 10,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-12-30"
   },
   {
    "id": "naro_s0",
    "name": "NARO (naro.go.ug), site search: livestock",
    "url": "https://www.naro.go.ug/?s=livestock&feed=rss2",
-   "ok": false,
-   "error": "ParseError: mismatched tag: line 93, column 2"
+   "ok": true,
+   "items_read": 10,
+   "kept": 2,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 5,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2026-12-29",
+   "older_than_latest": 2
   },
   {
    "id": "naro_s1",
    "name": "NARO (naro.go.ug), site search: cattle",
    "url": "https://www.naro.go.ug/?s=cattle&feed=rss2",
-   "ok": false,
-   "error": "ParseError: mismatched tag: line 93, column 2"
+   "ok": true,
+   "items_read": 10,
+   "kept": 0,
+   "too_old": 0,
+   "undated": 0,
+   "untrusted_publisher": 0,
+   "not_animal_health": 0,
+   "duplicate": 0,
+   "untrusted_names": [],
+   "newest_seen": "2025-08-19",
+   "older_than_latest": 10
   },
   {
    "id": "naro_news",
@@ -295,15 +321,15 @@
    "url": "https://news.google.com/rss/search?q=site%3Anaro.go.ug&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
    "items_read": 100,
-   "kept": 5,
+   "kept": 3,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 82,
-   "duplicate": 0,
+   "not_animal_health": 64,
+   "duplicate": 1,
    "untrusted_names": [],
-   "newest_seen": "2026-12-29",
-   "older_than_latest": 13
+   "newest_seen": "2026-12-31",
+   "older_than_latest": 32
   },
   {
    "id": "uwa",
@@ -369,16 +395,15 @@
    "name": "Google News: FMD in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28%22foot+and+mouth%22+OR+%22foot-and-mouth%22+OR+FMD%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 46,
+   "items_read": 45,
    "kept": 5,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 18,
-   "not_animal_health": 22,
+   "not_animal_health": 21,
    "duplicate": 1,
    "untrusted_names": [
     "UG Diplomat",
-    "Oz Arab Media",
     "www.nampa.org",
     "Farmers Review Africa",
     "ABNA English",
@@ -393,15 +418,14 @@
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 26,
+   "items_read": 25,
    "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 19,
+   "untrusted_publisher": 18,
    "not_animal_health": 6,
    "duplicate": 0,
    "untrusted_names": [
-    "Bioengineer.org",
     "Bloomberg.com",
     "Bloomberg",
     "Centers for Disease Control and Prevention | CDC (.gov)",
@@ -415,23 +439,25 @@
     "Business Daily",
     "ethiopiatoday.net",
     "Addis Standard",
-    "PreventionWeb.net"
+    "PreventionWeb.net",
+    "PLOS"
    ],
-   "newest_seen": "2026-12-29"
+   "newest_seen": "2026-12-23"
   },
   {
    "id": "gnews_control",
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 62,
+   "items_read": 63,
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 29,
+   "untrusted_publisher": 30,
    "not_animal_health": 27,
    "duplicate": 6,
    "untrusted_names": [
+    "MSME Africa",
     "Voice of Nigeria",
     "UG Diplomat",
     "NICD",
@@ -445,10 +471,9 @@
     "World Vision",
     "The Eastleigh Voice",
     "DongA Science",
-    "Instagram",
-    "BBC"
+    "Instagram"
    ],
-   "newest_seen": "2026-12-30"
+   "newest_seen": "2026-12-31"
   },
   {
    "id": "allafrica",
@@ -516,7 +541,7 @@
    "id": "8ed0bcb5fb9b",
    "title": "Three die as anthrax outbreak infects 13 in Lyantonde",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYk11dGxZdmFmbi1wWTVMeFJfcjlXZW5hSnhMZzE1bm5QM1pKbXZ4OGpqRmU0Q2xmYXc1MDRLYWJHOGNRSV9idHlLWEhPTkZIM3dxS0hiN1h0SU9PSXE3MHNVNlZkWnc5MlJTQWprWWlqbGNIZVVHd09CcUR1aFF0dGxXVDV1T2RzVTBKWTJ4ZkZLUWhDN2JxbUp4dzdlRS0xcVBJSjBQTHhWNElUZmc?oc=5",
-   "published": "2026-12-18T03:46Z",
+   "published": "2026-12-18T08:00Z",
    "source": "Google News: other animal diseases in Uganda",
    "source_kind": "news",
    "publisher": "Daily Monitor",
@@ -648,11 +673,11 @@
    "districts": []
   },
   {
-   "id": "8828011b0a71",
+   "id": "e6314d6b1302",
    "title": "NARO, Chinese University Partner on Livestock Research",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVk5YjdQVEg3WVR1RWI4dmZxSTlLRVpUNEMtM1lWZ2x4ZWJNMTUtMVR6eDVuT3cxN2szMmYwNDUwN3B4ZVhjeURmOVRrUnB2SHR4bW5qMFhQOF8tcXBldU9FNnp5LWRGbmxibnJIV1VfaFBvSWEtNVIxRXF0bkI0YWNjYlc?oc=5",
-   "published": "2026-07-22T07:00Z",
-   "source": "NARO (naro.go.ug), via Google News",
+   "url": "https://news.naro.go.ug/naro-chinese-university-partner-on-livestock-research/#new_tab",
+   "published": "2026-07-22T11:25Z",
+   "source": "NARO (naro.go.ug), site search: livestock",
    "source_kind": "official",
    "publisher": "NARO",
    "body": "NARO",
