@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T23:42Z",
+ "generated_at": "2027-01-02T06:38Z",
  "note": "Titles, dates and links exactly as published by each source. Always open the source and follow your District Veterinary Officer.",
  "kept_previous": false,
  "sources": [
@@ -16,7 +16,7 @@
    "not_animal_health": 9,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-01-12"
+   "newest_seen": "2027-01-01"
   },
   {
    "id": "maaif_p2",
@@ -24,15 +24,15 @@
    "url": "https://www.agriculture.go.ug/feed/?paged=2",
    "ok": true,
    "items_read": 10,
-   "kept": 0,
+   "kept": 1,
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 5,
+   "not_animal_health": 7,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2025-08-21",
-   "older_than_latest": 5
+   "newest_seen": "2025-08-27",
+   "older_than_latest": 2
   },
   {
    "id": "maaif_p3",
@@ -63,7 +63,7 @@
    "not_animal_health": 0,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2021-10-01",
+   "newest_seen": "2021-11-05",
    "older_than_latest": 10
   },
   {
@@ -123,11 +123,11 @@
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 1,
+   "not_animal_health": 2,
    "duplicate": 1,
    "untrusted_names": [],
-   "newest_seen": "2025-10-24",
-   "older_than_latest": 6
+   "newest_seen": "2027-01-01",
+   "older_than_latest": 5
   },
   {
    "id": "maaif_s3",
@@ -165,17 +165,8 @@
    "id": "maaif_s5",
    "name": "MAAIF (agriculture.go.ug), site search: animal disease",
    "url": "https://www.agriculture.go.ug/?s=animal+disease&feed=rss2",
-   "ok": true,
-   "items_read": 10,
-   "kept": 1,
-   "too_old": 0,
-   "undated": 0,
-   "untrusted_publisher": 0,
-   "not_animal_health": 1,
-   "duplicate": 2,
-   "untrusted_names": [],
-   "newest_seen": "2025-10-20",
-   "older_than_latest": 6
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out"
   },
   {
    "id": "moh",
@@ -325,8 +316,8 @@
    "too_old": 0,
    "undated": 0,
    "untrusted_publisher": 0,
-   "not_animal_health": 64,
-   "duplicate": 1,
+   "not_animal_health": 65,
+   "duplicate": 0,
    "untrusted_names": [],
    "newest_seen": "2026-12-31",
    "older_than_latest": 32
@@ -388,7 +379,7 @@
    "not_animal_health": 40,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-26"
+   "newest_seen": "2026-12-31"
   },
   {
    "id": "gnews_fmd",
@@ -399,41 +390,41 @@
    "kept": 5,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 18,
-   "not_animal_health": 21,
+   "untrusted_publisher": 23,
+   "not_animal_health": 16,
    "duplicate": 1,
    "untrusted_names": [
+    "Sada Elbalad English",
+    "Egyptian Gazette",
     "UG Diplomat",
     "www.nampa.org",
     "Farmers Review Africa",
     "ABNA English",
-    "The Tanzania Times",
-    "The Namibian",
-    "ReliefWeb"
+    "The Tanzania Times"
    ],
-   "newest_seen": "2026-12-30"
+   "newest_seen": "2027-01-02"
   },
   {
    "id": "gnews_diseases",
    "name": "Google News: other animal diseases in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28anthrax+OR+%22lumpy+skin%22+OR+CBPP+OR+%22East+Coast+Fever%22+OR+%22Rift+Valley+fever%22+OR+%22swine+fever%22+OR+%22bird+flu%22+OR+%22avian+influenza%22+OR+PPR+OR+rabies+OR+trypanosomiasis%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 25,
+   "items_read": 26,
    "kept": 1,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 18,
+   "untrusted_publisher": 19,
    "not_animal_health": 6,
    "duplicate": 0,
    "untrusted_names": [
     "Bloomberg.com",
-    "Bloomberg",
     "Centers for Disease Control and Prevention | CDC (.gov)",
     "Atlas Global de Riesgo",
     "thecitizen.co.tz",
     "Al Jazeera",
     "TRT Afrika",
     "Ветеринария и жизнь",
+    "Nature",
     "The Eastleigh Voice",
     "Food and Agriculture Organization",
     "Business Daily",
@@ -449,31 +440,31 @@
    "name": "Google News: livestock quarantines and vaccination in Uganda",
    "url": "https://news.google.com/rss/search?q=Uganda+%28livestock+OR+cattle+OR+animals%29+%28quarantine+OR+vaccination+OR+%22movement+ban%22+OR+outbreak+OR+MAAIF%29+when%3A90d&hl=en-UG&gl=UG&ceid=UG%3Aen",
    "ok": true,
-   "items_read": 63,
+   "items_read": 59,
    "kept": 0,
    "too_old": 0,
    "undated": 0,
-   "untrusted_publisher": 30,
-   "not_animal_health": 27,
+   "untrusted_publisher": 29,
+   "not_animal_health": 24,
    "duplicate": 6,
    "untrusted_names": [
-    "MSME Africa",
+    "Egyptian Gazette",
     "Voice of Nigeria",
     "UG Diplomat",
+    "Centers for Disease Control and Prevention | CDC (.gov)",
+    "Britannica",
     "NICD",
-    "SABC News",
-    "Farmers Review Africa",
     "Watchdog Uganda",
     "Africa.com",
     "Dawan Africa",
+    "CTV News",
     "Think Global Health",
     "Food Business Middle East & Africa",
     "World Vision",
     "The Eastleigh Voice",
-    "DongA Science",
-    "Instagram"
+    "Nature"
    ],
-   "newest_seen": "2026-12-31"
+   "newest_seen": "2027-01-02"
   },
   {
    "id": "allafrica",
@@ -488,7 +479,7 @@
    "not_animal_health": 30,
    "duplicate": 0,
    "untrusted_names": [],
-   "newest_seen": "2026-12-31"
+   "newest_seen": "2027-01-01"
   }
  ],
  "notices": [
